@@ -21,6 +21,7 @@ import WaitlistPage from './pages/WaitlistPage.jsx';
 import EventPage from './pages/EventPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import EkkoRechargePage from './pages/EkkoRechargePage.jsx';
+import EkkoBuyPage from './pages/EkkoBuyPage.jsx';
 function App() {
   return <Router>
       <ScrollToTop />
@@ -56,6 +57,7 @@ function App() {
         <Route path="/join/:product" element={<WaitlistPage />} />
         {}
         <Route path="/ekko-recharge" element={<EkkoRechargePage />} />
+        <Route path="/ekko-buy" element={<EkkoBuyPage />} />
         <Route path="/get-key" element={<GetKeyPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
