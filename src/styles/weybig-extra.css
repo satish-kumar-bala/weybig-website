@@ -1,0 +1,53 @@
+.wb.wb-host {
+  display: contents;
+}
+.wb .hd.sticky {
+  position: sticky;
+}
+.wb .hd,
+.wb .ft {
+  font-family:
+    "DM Sans",
+    system-ui,
+    sans-serif;
+  line-height: 1.6;
+}
+.wb .hd .logo,
+.wb .ft .logo {
+  font-family:
+    "Sora",
+    "DM Sans",
+    sans-serif;
+}
+.wb .doc-body h2 {
+  font-family:
+    "Sora",
+    "DM Sans",
+    sans-serif;
+  font-size: 22px;
+  color: var(--wb-text);
+  margin: 30px 0 10px;
+}
+.wb .doc-body section {
+  margin-bottom: 8px;
+}
+.wb .doc-body ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.wb .doc-body ol {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.wb .doc-body a {
+  color: var(--wb-teal-ink);
+  text-decoration: underline;
+}
+.wb .doc-body {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.wb .keep {
+  background: var(--wb-paper);
+  padding: clamp(40px, 6vw, 80px) 0;
+}

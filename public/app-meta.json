@@ -1,0 +1,6 @@
+{
+  "_comment": "Forced-upgrade control. Each app checks its build number against minBuild on launch; if below, it blocks with an 'Update required' screen (fail-open if this file is unreachable). Bump minBuild to force everyone at/below that build to update. Served at https://weybig.com/app-meta.json.",
+  "vexel_t":  { "minBuild": 1, "updateUrl": "https://apps.microsoft.com/detail/9ngkg72dx1wf?hl=en-US&gl=IN" },
+  "weybig_l": { "minBuild": 4, "updateUrl": "https://weybig.com/download-weybig-l", "apkUrl": "https://pub-faea0c6339104671b7c5326e7141a3a7.r2.dev/weybig-la/weybig-la-managed.apk" },
+  "edi2":     { "minBuild": 1, "updateUrl": "https://apps.microsoft.com/detail/9njrjrv97wgw?hl=en-US&gl=IN" }
+}

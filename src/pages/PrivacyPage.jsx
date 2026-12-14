@@ -1,0 +1,184 @@
+import React from 'react';
+import { Helmet } from 'react-helmet';
+import Legal from '@/components/wb/Legal.jsx';
+function PrivacyPage() {
+  return <>
+      <Helmet>
+        <title>Privacy Policy - Weybig</title>
+        <meta name="description" content="Privacy Policy for Weybig products and services." />
+      </Helmet>
+
+      {}
+      <Legal title="Privacy Policy" updated="Last updated: 11 September 2026" lede="How Weybig collects, uses and protects your information.">
+
+            <div className="space-y-8 text-sm leading-7 text-muted-foreground">
+              <section>
+                <p>
+                  This Privacy Policy explains how Weybig ("we", "us", "our") collects, uses, and protects your information
+                  when you use our website and our products and services, including those we may offer in the future.
+                  Because our products differ, the specific information collected depends on the product and the features you
+                  use &mdash; some products run entirely on your device, while others use cloud services. By using our services,
+                  you agree to the practices described here. We operate from India and comply with India's Digital Personal Data
+                  Protection Act, 2023.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">1. Information We Collect</h2>
+                <p>Information you provide:</p>
+                <ul className="list-disc pl-6 space-y-1">
+                  <li>Name and email address when you sign up for beta access or contact us.</li>
+                  <li>Operating system and device details you submit.</li>
+                  <li>Payment information when you purchase, processed by our payment partner.</li>
+                </ul>
+                <p className="mt-3">Information collected automatically:</p>
+                <ul className="list-disc pl-6 space-y-1">
+                  <li>IP address and approximate location derived from it.</li>
+                  <li>A device or machine identifier used to verify your licence and prevent unauthorised sharing.</li>
+                  <li>Usage data such as features used and basic diagnostic logs.</li>
+                </ul>
+                <p className="mt-3">Content you upload:</p>
+                <ul className="list-disc pl-6 space-y-1">
+                  <li>Documents, images, videos, audio recordings, screen captures, questions you ask, and other material you provide so that a product can perform the task you requested.</li>
+                  <li>If you report an issue, the files and diagnostic details you choose to include.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">2. How We Use Your Information</h2>
+                <ul className="list-disc pl-6 space-y-1">
+                  <li>To provide, operate, and improve our products.</li>
+                  <li>To verify access, manage licences, and prevent fraud or account sharing.</li>
+                  <li>To process payments and provide support.</li>
+                  <li>To investigate and resolve issues you report.</li>
+                  <li>To communicate with you about your account, updates, and beta programs.</li>
+                  <li>To understand where users are located and improve the service for them.</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">3. Other People's Data, Including Children's</h2>
+                <p>
+                  Some of our products are used to work on material that belongs to or describes other people. When you
+                  provide content that contains another person's personal information, including that of a child under 18,
+                  you confirm that you are authorised to do so and that you have obtained any consent required under
+                  applicable law. You remain responsible for the lawful handling of that data.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">4. AI Processing and Third Parties</h2>
+                <p>
+                  To deliver our features, content you provide may be processed by third-party AI and infrastructure providers,
+                  which may store and process data outside India. These may include AI model providers, speech-to-text services,
+                  cloud hosting and storage providers, our website platform, and our payment processor. We share only what is
+                  necessary to provide the service. We do not sell your personal data.
+                </p>
+                <p className="mt-3">
+                  We do not name a particular provider or model here because they change. We may add, replace, or stop
+                  using any third-party provider, AI model, or service at any time &mdash; for reasons of cost, quality,
+                  availability, security, or legal compliance &mdash; and this policy continues to describe how your
+                  information is handled when we do. Any replacement is held to the same standard: it receives only what
+                  is necessary to provide the service, and we do not sell your personal data.
+                </p>
+                <p className="mt-3">
+                  For some products you provide your own AI provider key ("bring your own key"). In that case your content is
+                  sent directly from your device to that provider under your own account and their privacy policy, and we do
+                  not receive or store it.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">5. Data Retention</h2>
+                <p>
+                  We keep account and signup information for as long as needed to provide our services and meet legal
+                  obligations. Content you provide is processed in real time to generate results and is deleted from our
+                  systems immediately after processing during normal use. Where a product keeps a history of your activity
+                  so you can return to it, that history is described in the product itself.
+                </p>
+                <p className="mt-3">
+                  If you use cloud-based AI features, your content is sent to third-party AI providers under their own
+                  policies. If you use on-device AI, your content stays on your computer. If you report an issue and include
+                  files, that content is retained only as long as needed to investigate and resolve the issue.
+                </p>
+                <p className="mt-3">You may request deletion of your account data at any time.</p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">6. Data Security</h2>
+                <p>
+                  We use reasonable technical and organisational measures to protect your information. However, no method of
+                  transmission or storage is completely secure, and we cannot guarantee absolute security.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">7. Your Rights</h2>
+                <p>
+                  Under the DPDP Act, 2023, you have the right to access, correct, and request deletion of your personal
+                  data, and to withdraw consent. To exercise these rights, contact us at the address below.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">8. Cookies and Local Storage</h2>
+                <p>
+                  Our website and app use cookies and local storage to remember your preferences and keep you signed in. You
+                  can control cookies through your browser settings.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">9. Changes to This Policy</h2>
+                <p>
+                  We may update this Privacy Policy from time to time. The updated version will be posted on this page with a
+                  revised last updated date.
+                </p>
+              </section>
+
+              <section className="border border-border rounded-lg p-6 bg-muted/30">
+                <h2 className="text-xl font-semibold text-foreground mb-2">
+                  Weybig AI (Ekko) — desktop app
+                </h2>
+                <p>
+                  Weybig AI ("Ekko") is a desktop application that runs on your own computer and carries out
+                  computer-based work on your instructions. How it handles data follows directly from that:
+                </p>
+                <ul className="list-disc pl-6 space-y-1 mt-3">
+                  <li>
+                    <strong className="text-foreground">Your files and working data stay on your computer</strong>{' '}
+                    unless you direct Ekko to send them somewhere. We do not receive or store the files Ekko reads or
+                    writes on your machine.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">You bring your own AI provider key.</strong> When Ekko performs
+                    work, your instructions and the relevant content are sent from your computer directly to the AI
+                    provider you chose and configured, under your own account and that provider's privacy policy. We do
+                    not receive or store that content.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Ekko acts through your own accounts.</strong> When you enable it
+                    to use a web browser, send email, post to a service, or connect to a business system, it does so
+                    using your own logged-in accounts and credentials, as you. That activity happens under your
+                    accounts, and the credentials and API keys you give Ekko are stored on your computer, not on our
+                    servers.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">What reaches us.</strong> Ekko contacts our licensing server to
+                    verify your licence and retrieve the operating content it needs to run. For that we receive account
+                    and licence information and a device or machine identifier used to verify your licence and prevent
+                    unauthorised sharing — not your working files or the content you process.
+                  </li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">10. Contact Us</h2>
+                <p>If you have questions about this Privacy Policy or your data, contact us at contact@weybig.com.</p>
+              </section>
+            </div>
+
+      </Legal>
+    </>;
+}
+export default PrivacyPage;
