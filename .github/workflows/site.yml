@@ -1,10 +1,9 @@
-name: Build and deploy
+name: Build check
 
 on:
   pull_request:
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,38 +19,3 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - uses: actions/upload-artifact@v4
-        if: github.event_name != 'pull_request'
-        with:
-          name: site
-          path: dist
-          include-hidden-files: true
-          retention-days: 7
-
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    environment: production
-    concurrency:
-      group: deploy-weybig
-      cancel-in-progress: false
-    steps:
-      - name: The admin app must be live first (it serves /admin)
-        run: |
-          start=$(curl -s "https://weybig.com/admin/assets/app.js?nc=$RANDOM" | head -c 200)
-          case "$start" in *"<html"*|*"<!doctype"*|*"<!DOCTYPE"*|"") echo "weybig.com/admin is not deployed yet. Run the admin repo's deploy first."; exit 1;; esac
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: dist
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Upload what changed to weybig.com
-        env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: python tools/deploy.py deploy --dist dist
