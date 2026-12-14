@@ -2,3 +2,11 @@ node_modules/
 dist/
 .env
 *.local
+
+# Admin pages live only in the private admin repo. Never commit them here.
+admin-app/
+dist-admin/
+vite.admin.config.js
+src/pages/Admin*
+src/components/Admin*
+src/components/EkkoAdmin*

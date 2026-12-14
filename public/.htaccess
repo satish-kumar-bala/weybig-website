@@ -11,6 +11,9 @@
 	RewriteRule ^(.*[^/])/?$ /$1/index.html [L]
 
 	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteCond %{DOCUMENT_ROOT}/admin/index.html -f
+	RewriteRule ^admin(/.*)?$ /admin/index.html [L]
+	RewriteCond %{REQUEST_FILENAME} !-f
 	RewriteCond %{REQUEST_FILENAME} !-d
 	RewriteRule ^ index.html [L]
 </IfModule>
