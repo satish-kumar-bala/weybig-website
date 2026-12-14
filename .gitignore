@@ -10,3 +10,4 @@ vite.admin.config.js
 src/pages/Admin*
 src/components/Admin*
 src/components/EkkoAdmin*
+tools/deploy.config.json
