@@ -58,7 +58,7 @@ export default function HomePage() {
         color: 'inherit',
         textDecoration: 'none'
       }}><b>🏆 Weekly snooker challenge</b> win goodies</a>
-            <span className="chip"><b>Ekko</b> AI employee, on the Microsoft Store</span>
+            <span className="chip"><b>Ekko</b> automates office work, on the Microsoft Store</span>
           </>}>
         <Btn to="/products" arrow>Explore products</Btn>
         <Btn to="/demo" kind="ghost">Watch demos</Btn>
