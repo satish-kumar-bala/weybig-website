@@ -23,8 +23,8 @@ const DEMOS = [{
   id: 'ai-employee',
   name: 'Ekko - AI Employee',
   kicker: 'Operations - an AI employee that does the work end to end',
-  summary: 'Give Ekko one plain-English instruction and it completes the work your small business runs on - its own CRM, sales calls, follow-up email, sales reports, or the ERP, payments and email you already use - then reports exactly what was done and what was not. Available on the Microsoft Store; currently in ongoing testing with a private audience. Write to contact@weybig.com for a live demo.',
-  lookFor: ['One instruction crosses several systems in a single run', 'Every step is checked before Ekko reports it as done', 'It says plainly when something could not be completed', 'Nothing leaves your machine except calls to the model key you own'],
+  summary: 'Give Ekko one plain-English instruction and it completes the work your small business runs on - its own CRM, sales calls, follow-up email, sales reports, or the ERP, payments and email you already use - then reports exactly what was done and what was not. Available now for Windows on the Microsoft Store. Write to contact@weybig.com for a live demo.',
+  lookFor: ['One instruction crosses several systems in a single run', 'Ekko checks its work and shows you what it did', 'It says plainly when something could not be completed', 'AI is included, and you choose what needs your approval'],
   videos: [{
     id: 'full',
     label: 'Full run',

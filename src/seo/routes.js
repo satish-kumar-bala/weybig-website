@@ -169,6 +169,38 @@ export const ROUTES = [{
   },
   priority: '0.6'
 }, {
+  path: '/events',
+  share: 'events',
+  title: 'Events — hackathon, marketing competition and The 6 or 7 Race | Weybig',
+  description: 'Register for the Weybig Hackathon, the Weybig Marketing Competition or The 6 or 7 Race. Free entry, on your own or as a team of up to 4. Prizes and a certificate for everyone.',
+  h1: 'Weybig events',
+  blurb: 'Three events are open for registration: the Weybig Hackathon, the Weybig Marketing Competition and The 6 or 7 Race. Open to students, freshers, graduates and working people. Free entry, and a certificate for everyone who takes part. Dates will be announced soon.',
+  priority: '0.7'
+}, {
+  path: '/hackathon',
+  share: 'hackathon',
+  title: 'Weybig Hackathon — ₹10,000 prize pool, free entry | Register',
+  description: 'Build something real with AI, on your own or as a team of up to 4. ₹10,000 prize pool, free entry and a certificate for everyone. Registrations are open.',
+  h1: 'Weybig Hackathon',
+  blurb: 'Build something real with AI on the Weybig platform, on your own or as a team of up to 4. The prize pool is ₹10,000 in total, shared among the winners by their ranking. Open to students, freshers, graduates and working people. Free entry, and a certificate for everyone who takes part. The date will be announced soon.',
+  priority: '0.7'
+}, {
+  path: '/marketing-competition',
+  share: 'marketing',
+  title: 'Weybig Marketing Competition — ₹10,000 prize pool, free entry | Register',
+  description: 'Plan, pitch and run a campaign with Weybig tools, on your own or as a team of up to 4. ₹10,000 prize pool, free entry and a certificate for everyone. Registrations are open.',
+  h1: 'Weybig Marketing Competition',
+  blurb: 'Plan, pitch and run a campaign with Weybig tools, on your own or as a team of up to 4. The prize pool is ₹10,000 in total, shared among the winners by their ranking. Open to students, freshers, graduates and working people. Free entry, and a certificate for everyone who takes part. The date will be announced soon.',
+  priority: '0.7'
+}, {
+  path: '/6-or-7-race',
+  share: 'race',
+  title: 'The 6 or 7 Race — chase the clues, win cash | Weybig',
+  description: 'Log off, go outside and chase the clues with your friends. Cash prizes from ₹500 to ₹2,000, free entry, solo or squads of up to 4. Registrations are open.',
+  h1: 'The 6 or 7 Race',
+  blurb: 'Log off, go outside and chase the clues with your friends, solo or in a squad of up to 4. Cash prizes from ₹500 to ₹2,000 for the winners. Open to students, freshers, graduates and working people. Free entry, and a certificate for everyone who takes part. The date and place will be announced soon.',
+  priority: '0.7'
+}, {
   path: '/get-key',
   title: 'Get your key — Weybig',
   description: 'Get a free weybig key by email and activate your weybig app.',
