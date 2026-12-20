@@ -94,7 +94,7 @@ export default function HomePage() {
             </span>
           </>} lede="Focused, affordable software for education, law, creative work and AI-run operations — each one does one real job, and does it well." chips={<>
             <span className="chip"><b>Vexel T</b> free for teachers</span>
-            <span className="chip"><b>Scouter</b> pre-order open</span>
+            <span className="chip"><b>Scouter</b> for smart glasses, pre-order open</span>
             <a className="chip" href="/scouter/game/?weekly=1" style={{
         color: 'inherit',
         textDecoration: 'none'
