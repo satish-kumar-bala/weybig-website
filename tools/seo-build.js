@@ -100,7 +100,8 @@ function llmsTxt() {
 }
 function bodyFor(r) {
   const links = INDEXABLE.filter(x => x.path !== r.path).map(x => `<li><a href="${x.path}">${esc(x.h1 || x.title)}</a></li>`).join('');
-  return ['<div id="seo-static">', `<h1>${esc(r.h1 || r.title || SITE.name)}</h1>`, `<p>${esc(r.blurb || r.description || SITE.description)}</p>`, r.app && r.app.features ? `<h2>Features</h2><ul>${r.app.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : '', r.faq ? `<h2>Questions</h2>${r.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : '', `<nav aria-label="Site"><ul>${links}</ul></nav>`, '</div>'].join('');
+  const products = r.path === '/' ? `<h2>Products</h2>${INDEXABLE.filter(x => x.app).map(x => `<h3><a href="${x.path}">${esc(x.h1 || x.title)}</a></h3><p>${esc(x.blurb || x.description)}</p>${x.path === '/ekko' && x.app.features ? `<ul>${x.app.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}`).join('')}` : '';
+  return ['<div id="seo-static">', `<h1>${esc(r.h1 || r.title || SITE.name)}</h1>`, `<p>${esc(r.blurb || r.description || SITE.description)}</p>`, r.app && r.app.features ? `<h2>Features</h2><ul>${r.app.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : '', r.faq ? `<h2>Questions</h2>${r.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : '', products, `<nav aria-label="Site"><ul>${links}</ul></nav>`, '</div>'].join('');
 }
 function pageFor(shell, r) {
   let html = shell;

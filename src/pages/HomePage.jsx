@@ -34,6 +34,47 @@ export function Tile({
       {body}
     </Link> : <div className={`tile ${cls} rv`}>{body}</div>;
 }
+const EKKO_FEATURES = [
+  ['One-off and repeating jobs', 'Ask in plain words and Ekko does it now, or hand the job over and it runs every day, week or month.'],
+  ['Office and back-office work', 'Data entry, orders, reports, reminders and follow-ups, in websites, in business systems and in Word, Excel and PowerPoint files.'],
+  ['Custom CRM', 'Describe the CRM you want, or start from Excel, CSV or a template, with your own fields, stages and dashboards.'],
+  ['Business phone and auto-dialer', 'Buy a number in the app, call down a list, and keep every recording, note and sales report.'],
+  ['Team chat, calls and storage', 'Messages, voice calls, screen sharing, shared files, email, calendar and task boards in the same app.'],
+  ['You stay in charge', 'Choose what needs your approval: every action, each kind of action once, or none. AI is included, on prepaid points.']
+];
+function EkkoSection() {
+  return <section className="sec" id="ekko">
+      <div className="wrap">
+        <div className="split" style={{
+        marginBottom: 40
+      }}>
+          <div className="sec-head rv" style={{
+          margin: 0
+        }}>
+            <p className="eyebrow">Ekko · available now for Windows</p>
+            <h2>The AI employee for your office work.</h2>
+            <p style={{
+            marginTop: 14
+          }}>No freelancer to hire and no flows to draw. Describe the job: Ekko builds the automation, runs it, and helps repair it when something changes. Your team also gets a CRM, a business phone, chat and storage in the same app.</p>
+            <div className="hero-cta">
+              <Btn to="/ekko" arrow>See what Ekko does</Btn>
+              <a style={{
+              fontWeight: 700,
+              alignSelf: 'center'
+            }} href="https://apps.microsoft.com/detail/9NP7KWFQDHFR" target="_blank" rel="noreferrer">Get it on the Microsoft Store →</a>
+            </div>
+          </div>
+          <div className="shot rv rv-d1"><img src={IMG('ekko-sm.webp')} alt="A business owner relaxing while Ekko handles stock, invoices and deliveries." loading="lazy" style={{
+            width: '100%',
+            display: 'block'
+          }} /></div>
+        </div>
+        <ul className="feat">
+          {EKKO_FEATURES.map(([h, t]) => <li key={h} className="rv"><h4>{h}</h4><p>{t}</p></li>)}
+        </ul>
+      </div>
+    </section>;
+}
 export default function HomePage() {
   return <WbLayout>
       <Helmet>
@@ -70,7 +111,8 @@ export default function HomePage() {
         </div>
       </div>
 
-      {}
+      <EkkoSection />
+
       <FollowUs />
 
       {}
