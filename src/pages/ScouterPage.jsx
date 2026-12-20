@@ -688,6 +688,15 @@ export default function ScouterPage() {
         <RecentlyJoined count={count} recent={recent} mine={result?.position || 0} />
 
         <section className="sc-section">
+          <p className="sc-eyebrow">The product</p>
+          <h2>Smart glasses that show you the line.</h2>
+          <figure className="sc-product">
+            <img src="/images/scouter/scouter-glasses.webp" alt="Scouter smart glasses seen from the player's side: through the lenses, a glowing line runs from the cue ball to the red and on to the pocket." width="1600" height="960" loading="lazy" />
+            <figcaption>Concept picture of the final product. The design may change before launch.</figcaption>
+          </figure>
+        </section>
+
+        <section className="sc-section">
           <p className="sc-eyebrow">How it works</p>
           <h2>Three seconds from “where do I aim?” to “got it”.</h2>
           <ol className="sc-steps">
@@ -797,6 +806,9 @@ const CSS = `
 .sc-eyebrow{color:var(--neon);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
 .sc h1{font-size:clamp(46px,7.4vw,92px);line-height:.92;font-weight:800;margin:0 0 18px;text-wrap:balance}
 .sc h1 span{color:var(--neon);text-shadow:0 0 28px rgba(61,245,224,.35)}
+.sc-product{margin:24px 0 0}
+.sc-product img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid rgba(61,245,224,.35)}
+.sc-product figcaption{margin-top:12px;color:var(--muted);font-size:15px}
 .sc-glasses{margin:18px 0 20px;padding:14px 18px;max-width:34em;border:1px solid #3df5e0;border-radius:14px;background:rgba(61,245,224,.1);color:#e9fffb;font-size:17px;line-height:1.5}
 .sc-glasses strong{color:#3df5e0}
 .sc-lede{color:var(--muted);font-size:clamp(16px,1.6vw,19px);line-height:1.55;max-width:34em;margin:0 0 18px}
