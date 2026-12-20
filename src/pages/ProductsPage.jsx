@@ -19,7 +19,7 @@ export default function ProductsPage() {
             <Tile to="/vexel-t" cls="third" img={IMG('vexelt-sm.webp')} tag="Education" status="Free now" name="Vexel T" text="Grade handwritten answer sheets in seconds." />
             <Tile to="/weybig-l" cls="third" img={IMG('weybigl-sm.webp')} tag="Legal" status="Early version" name="weybig L" text="Understand your legal issue, find case law, draft documents." />
             <Tile to="/ekko" cls="third" img={IMG('ekko-sm.webp')} tag="AI automation" status="Available" name="Ekko" text="Automates office and back-office work without hiring a freelancer, with CRM, calls and team chat." />
-            <Tile to="/scouter" img="/images/scouter/scouter-hero.webp" tag="Sport" status="Pre-order" name="Scouter" text="See the shot before you take it." />
+            <Tile to="/scouter" img="/images/scouter/scouter-hero.webp" tag="Sport" status="Pre-order" name="Scouter" text="For smart glasses: wear them and play, with the aiming line right in your view." />
             <Tile to="/join/handy" img={IMG('handy-sm.webp')} tag="Phone assistant" status="Waitlist" name="Handy" text="Your phone, your command: AI bots that open apps, automate routines and sort files for you." />
             <Tile to="/edi2" img={IMG('edi2-sm.webp')} tag="Creative" status="30 days free" name="Vexel edi2" text="Edit video by describing it in plain English." />
             <Tile img={IMG('cc-sm.webp')} tag="Content creation" status="Coming soon" soon name="Weybig CC" text="Channels that research, create and post on their own." go={false} />

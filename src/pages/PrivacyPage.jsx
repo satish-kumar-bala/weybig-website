@@ -9,7 +9,7 @@ function PrivacyPage() {
       </Helmet>
 
       {}
-      <Legal title="Privacy Policy" updated="Last updated: 11 September 2026" lede="How Weybig collects, uses and protects your information.">
+      <Legal title="Privacy Policy" updated="Last updated: 20 December 2026" lede="How Weybig collects, uses and protects your information.">
 
             <div className="space-y-8 text-sm leading-7 text-muted-foreground">
               <section>
@@ -82,9 +82,9 @@ function PrivacyPage() {
                   is necessary to provide the service, and we do not sell your personal data.
                 </p>
                 <p className="mt-3">
-                  For some products you provide your own AI provider key ("bring your own key"). In that case your content is
+                  For some products you provide your own AI provider key. In that case your content is
                   sent directly from your device to that provider under your own account and their privacy policy, and we do
-                  not receive or store it.
+                  not receive or store it. This does not apply to Ekko, where AI is included.
                 </p>
               </section>
 
@@ -94,7 +94,8 @@ function PrivacyPage() {
                   We keep account and signup information for as long as needed to provide our services and meet legal
                   obligations. Content you provide is processed in real time to generate results and is deleted from our
                   systems immediately after processing during normal use. Where a product keeps a history of your activity
-                  so you can return to it, that history is described in the product itself.
+                  so you can return to it, that history is described in the product itself. Ekko keeps records for longer, as
+                  described in its own section below.
                 </p>
                 <p className="mt-3">
                   If you use cloud-based AI features, your content is sent to third-party AI providers under their own
@@ -138,36 +139,43 @@ function PrivacyPage() {
 
               <section className="border border-border rounded-lg p-6 bg-muted/30">
                 <h2 className="text-xl font-semibold text-foreground mb-2">
-                  Weybig AI (Ekko) — desktop app
+                  Ekko — Windows app and team workspace
                 </h2>
                 <p>
-                  Weybig AI ("Ekko") is a desktop application that runs on your own computer and carries out
-                  computer-based work on your instructions. How it handles data follows directly from that:
+                  Ekko is a Windows app that does computer work on your instructions and gives your team a shared
+                  workspace. Part of it runs on your computer and part of it runs on our cloud servers.
                 </p>
                 <ul className="list-disc pl-6 space-y-1 mt-3">
                   <li>
-                    <strong className="text-foreground">Your files and working data stay on your computer</strong>{' '}
-                    unless you direct Ekko to send them somewhere. We do not receive or store the files Ekko reads or
-                    writes on your machine.
+                    <strong className="text-foreground">Files on your computer stay there</strong>{' '}
+                    unless a task needs them. When you ask Ekko to work with a file, a web page or a business system, the
+                    content needed for that task is sent to our servers and to the AI provider that processes it.
                   </li>
                   <li>
-                    <strong className="text-foreground">You bring your own AI provider key.</strong> When Ekko performs
-                    work, your instructions and the relevant content are sent from your computer directly to the AI
-                    provider you chose and configured, under your own account and that provider's privacy policy. We do
-                    not receive or store that content.
+                    <strong className="text-foreground">AI is included.</strong> You do not need your own AI account or key. Your
+                    instructions and the content a task needs go through our servers to third-party AI providers. Records of
+                    the work Ekko did are kept so that you can review it and we can fix problems. They are deleted
+                    automatically after 90 days, and backup copies within a further 30 days.
                   </li>
                   <li>
-                    <strong className="text-foreground">Ekko acts through your own accounts.</strong> When you enable it
-                    to use a web browser, send email, post to a service, or connect to a business system, it does so
-                    using your own logged-in accounts and credentials, as you. That activity happens under your
-                    accounts, and the credentials and API keys you give Ekko are stored on your computer, not on our
-                    servers.
+                    <strong className="text-foreground">What you keep in Ekko is stored in our cloud.</strong> This includes your
+                    CRM, call lists and notes, team messages, team storage, calendar, boards and saved jobs. We store it so
+                    your team can use it, and the people your organisation allows can see it.
                   </li>
                   <li>
-                    <strong className="text-foreground">What reaches us.</strong> Ekko contacts our licensing server to
-                    verify your licence and retrieve the operating content it needs to run. For that we receive account
-                    and licence information and a device or machine identifier used to verify your licence and prevent
-                    unauthorised sharing — not your working files or the content you process.
+                    <strong className="text-foreground">Phone calls.</strong> Calls are carried by telephone providers, who receive
+                    the numbers and the call itself. If recording is on, recordings are stored in our cloud for up to 365
+                    days. Where the law requires it, you must tell the other person that the call is recorded.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Ekko acts through your own accounts.</strong> When it uses a website, sends
+                    email or works in a business system, it does so as you. Your sign-ins to websites stay in
+                    Ekko's browser on your computer. The sign-in details you give Ekko for email and business systems are
+                    stored in encrypted form, on your computer or, where our cloud does the work, on our servers.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Account and device information.</strong> We receive your account, plan and usage
+                    information, and a device identifier used to check your access and prevent unauthorised sharing.
                   </li>
                 </ul>
               </section>

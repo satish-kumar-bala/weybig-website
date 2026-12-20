@@ -15,8 +15,8 @@ async function api(body) {
 }
 const STEPS = [{
   n: '1',
-  title: 'Point at the table',
-  text: 'Stand where you would normally play and point your phone at the table. No setup, no markers.'
+  title: 'Put on the glasses',
+  text: 'Wear the smart glasses and stand where you would normally play. Look at the table. No markers on the cloth.'
 }, {
   n: '2',
   title: 'Scouter reads the table',
@@ -24,7 +24,7 @@ const STEPS = [{
 }, {
   n: '3',
   title: 'See the shot, and the line',
-  text: 'The easiest pot first, with the exact aim line. Tap Next shot for the next easiest. You choose; Scouter shows you how.'
+  text: 'The easiest pot first, with the exact aim line in your view. Ask for the next shot if you want another. You choose; Scouter shows you how.'
 }];
 const LEVELS = [{
   name: 'Easy',
@@ -49,8 +49,8 @@ const FOUNDING_PERKS = [{
   title: 'Rewards & discounts',
   text: 'Founding-member rewards and a launch discount on Scouter.'
 }, {
-  title: 'First on smart glasses',
-  text: 'First to try the hands-free version when it arrives.'
+  title: 'First to wear it',
+  text: 'First to try Scouter on smart glasses when it is ready.'
 }, {
   title: 'Shape what we build',
   text: 'Your say in what Scouter does next.'
@@ -94,7 +94,10 @@ const FAQ = [{
   a: 'Built for snooker first, with pool games next. It works at a club, at home or in a hall.'
 }, {
   q: 'Do I need special equipment?',
-  a: 'No. Scouter starts on your phone. A hands-free smart-glasses version is coming next.'
+  a: 'Yes, smart glasses: Scouter is made to be worn while you play. We will announce which glasses it works with before launch. The glasses are not part of the ₹200 pre-order.'
+}, {
+  q: 'Is there a phone version?',
+  a: 'The phone version is our prototype. We use it to build and test Scouter. The product we are releasing is for smart glasses.'
 }, {
   q: 'Why should I add my phone number?',
   a: 'It is optional. With it, we can reach you by call or WhatsApp about launch offers, discounts, contests and special events — the things that are easy to miss in an inbox.'
@@ -598,8 +601,8 @@ export default function ScouterPage() {
   };
   return <>
       <Helmet>
-        <title>Scouter — AI shot coach for snooker & pool | Join the waitlist</title>
-        <meta name="description" content="Scouter shows you the easiest shot on the table and the exact line to aim, on your phone and next on smart glasses. Join the waitlist free, or pre-order for ₹200 for early access, exclusive events, rewards and a launch discount." />
+        <title>Scouter for smart glasses — AI shot coach for snooker & pool | Join the waitlist</title>
+        <meta name="description" content="Scouter for smart glasses: wear them, play, and see the easiest shot and the exact line to aim in your view. Join the waitlist free, or pre-order for ₹200 for early access, exclusive events, rewards and a launch discount." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
         <meta property="og:title" content="Scouter — Aim smarter. Pot more." />
@@ -631,15 +634,19 @@ export default function ScouterPage() {
           <AimLine />
           <div className="sc-hero-inner">
             <div className="sc-hero-copy">
-              <p className="sc-eyebrow">Scouter · AI shot coach for snooker &amp; pool</p>
+              <p className="sc-eyebrow">Scouter · for smart glasses · snooker &amp; pool</p>
               <h1>
-                See the shot
+                The line,
                 <br />
-                <span>before you take it.</span>
+                <span>right in your glasses.</span>
               </h1>
               <p className="sc-lede">
-                Point your phone at the table. Scouter shows you the easiest pot first, with the
-                exact line to aim. Smart glasses next.
+                Wear the smart glasses and play. Scouter shows you the easiest pot first, with the
+                exact line to aim, right in your view.
+              </p>
+              <p className="sc-glasses">
+                <strong>Made for smart glasses.</strong> You aim through the glasses, with both hands
+                on the cue. In development now; the phone version is only our prototype.
               </p>
               <CountLine count={count} />
               {}
@@ -681,6 +688,15 @@ export default function ScouterPage() {
         <RecentlyJoined count={count} recent={recent} mine={result?.position || 0} />
 
         <section className="sc-section">
+          <p className="sc-eyebrow">The product</p>
+          <h2>Smart glasses that show you the line.</h2>
+          <figure className="sc-product">
+            <img src="/images/scouter/scouter-glasses.webp" alt="Scouter smart glasses seen from the player's side: through the lenses, a glowing line runs from the cue ball to the red and on to the pocket." width="1600" height="960" loading="lazy" />
+            <figcaption>Concept picture of the final product. The design may change before launch.</figcaption>
+          </figure>
+        </section>
+
+        <section className="sc-section">
           <p className="sc-eyebrow">How it works</p>
           <h2>Three seconds from “where do I aim?” to “got it”.</h2>
           <ol className="sc-steps">
@@ -691,8 +707,8 @@ export default function ScouterPage() {
               </li>)}
           </ol>
           <p className="sc-next">
-            <strong>Coming next:</strong> hands-free on smart glasses — the same aim line in your view
-            while both hands stay on the cue.
+            <strong>Hands-free:</strong> the aim line stays in your view while both hands stay on the
+            cue. No phone to hold.
           </p>
         </section>
 
@@ -790,6 +806,11 @@ const CSS = `
 .sc-eyebrow{color:var(--neon);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
 .sc h1{font-size:clamp(46px,7.4vw,92px);line-height:.92;font-weight:800;margin:0 0 18px;text-wrap:balance}
 .sc h1 span{color:var(--neon);text-shadow:0 0 28px rgba(61,245,224,.35)}
+.sc-product{margin:24px 0 0}
+.sc-product img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid rgba(61,245,224,.35)}
+.sc-product figcaption{margin-top:12px;color:var(--muted);font-size:15px}
+.sc-glasses{margin:18px 0 20px;padding:14px 18px;max-width:34em;border:1px solid #3df5e0;border-radius:14px;background:rgba(61,245,224,.1);color:#e9fffb;font-size:17px;line-height:1.5}
+.sc-glasses strong{color:#3df5e0}
 .sc-lede{color:var(--muted);font-size:clamp(16px,1.6vw,19px);line-height:1.55;max-width:34em;margin:0 0 18px}
 .sc-count{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--text);background:rgba(61,245,224,.07);border:1px solid rgba(61,245,224,.22);
   padding:8px 14px;border-radius:999px;margin-bottom:18px}
