@@ -636,9 +636,9 @@ export default function ScouterPage() {
             <div className="sc-hero-copy">
               <p className="sc-eyebrow">Scouter · for smart glasses · snooker &amp; pool</p>
               <h1>
-                See the shot
+                The line,
                 <br />
-                <span>before you take it.</span>
+                <span>right in your glasses.</span>
               </h1>
               <p className="sc-lede">
                 Wear the smart glasses and play. Scouter shows you the easiest pot first, with the

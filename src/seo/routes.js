@@ -92,7 +92,7 @@ export const ROUTES = [{
   },
   title: 'Scouter for smart glasses — AI shot coach for snooker & pool | Join the waitlist',
   description: 'Scouter for smart glasses: wear them, play, and see the easiest shot and the exact line to aim in your view. In development. Join the waitlist for early access, launch offers, contests and events.',
-  h1: 'Scouter — see the shot before you take it',
+  h1: 'Scouter — the line, right in your glasses',
   blurb: 'Scouter is an AI shot coach for snooker and pool, made for smart glasses. You wear the glasses and play: Scouter shows the easiest pot first, with the exact line to aim, in your view, while both hands stay on the cue. It is in development; the phone version is only a prototype. Join the waitlist for early access, founding-member offers, contests and events.',
   priority: '0.8'
 }, {
