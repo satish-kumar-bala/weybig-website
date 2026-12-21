@@ -9,7 +9,7 @@ function TermsPage() {
       </Helmet>
 
       {}
-      <Legal title="Terms of Service" updated="Last updated: 11 September 2026" lede="The terms for using Weybig’s website, products and services.">
+      <Legal title="Terms of Service" updated="Last updated: 20 December 2026" lede="The terms for using Weybig’s website, products and services.">
 
             <div className="space-y-8 text-sm leading-7 text-muted-foreground">
               <section>
@@ -37,7 +37,7 @@ function TermsPage() {
               <section>
                 <h2 className="text-xl font-semibold text-foreground mb-2">2. Trial and Free Access</h2>
                 <p>
-                  A product may be offered with a free tier, a limited trial period, or promotional access. During such
+                  A product may be offered with a free trial, a limited trial period, or promotional access. During such
                   access, all or some features may be available for evaluation, and limits may apply. After a trial
                   ends, continued access to paid features may require payment. We may change trial duration, feature
                   availability, promotional offers, and access conditions with reasonable notice.
@@ -202,123 +202,54 @@ function TermsPage() {
                   Weybig AI (Ekko) — Additional Terms for the Desktop App
                 </h2>
                 <p className="text-xs text-muted-foreground mb-4">
-                  Version v1.0, 11 September 2026. These additional terms apply to the Weybig AI desktop application
+                  Version v2.0, 20 December 2026. These additional terms apply to the Weybig AI desktop application
                   ("Ekko"). For the Ekko app, these prevail over the general terms above where they differ. They are
                   the same terms you accept inside Ekko at first run.
                 </p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">Who you are contracting with</h3>
-                <p className="mb-4">
-                  Ekko is provided by Satish Kumar Bala, an individual carrying on business as a sole proprietorship
-                  under the trading name "Weybig" ("Weybig", "we", "us"), at No. 17, 2nd Cross, Pottery Town, Benson
-                  Town Post, Bangalore 560046, India. Contact: contact@weybig.com.
-                </p>
+                <p className="mb-4">Ekko is provided by Satish Kumar Bala, an individual carrying on business as a sole proprietorship under the trading name "Weybig" ("Weybig", "we", "us"), at No. 17, 2nd Cross, Pottery Town, Benson Town Post, Bangalore 560046, India. Contact: contact@weybig.com.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">What Ekko is</h3>
-                <p className="mb-4">
-                  Ekko is software that runs on your own computer and carries out computer-based work you ask it to
-                  do. Depending on what you enable and permit, it can read and write files and run programs on your
-                  computer, operate a web browser using your own logged-in accounts, send email through an account you
-                  configure, publish content to third-party services using your own accounts, connect to third-party
-                  business systems you configure, and act on a schedule or in response to messages you send it. Ekko is
-                  a tool that acts on your instructions, on your machine, using your accounts. It is not a service we
-                  operate on your behalf, and we do not supervise what it does.
-                </p>
+                <p className="mb-4">Ekko is an app on your computer together with a workspace we run for you on cloud servers. Your instructions, jobs, records and the files you give Ekko for work are processed and stored in that workspace; some work, such as operating a web browser, is done on your own computer while Ekko is open there. Depending on your plan and on what you enable and permit, Ekko can read and write files and run programs on your computer, operate a web browser using your own logged-in accounts, send email through an account you configure, publish content to third-party services using your own accounts, connect to third-party business systems you configure, keep customer records, make and record phone calls, and act on a schedule or in response to messages you send it. Ekko is a tool that acts on your instructions, using your accounts. We do not supervise what you ask it to do.</p>
 
-                <h3 className="text-base font-semibold text-foreground mb-1">The AI models are chosen by you, and are not ours</h3>
-                <p className="mb-4">
-                  Ekko does not contain an AI model. It sends your instructions to an AI model you choose and configure,
-                  using your own account and API key with that provider ("Provider"). You acknowledge that: (a) you
-                  select the Provider and the model, and your relationship for the model is with the Provider under
-                  their terms, and you pay their charges; (b) we do not build, train, host, control or audit any
-                  Provider's model, and cannot predict how a model will behave; (c) different models differ in accuracy,
-                  reasoning, bias, and how closely they follow instructions; (d) a model may not follow the instructions
-                  Ekko gives it — an AI model can disregard, misinterpret, or partially follow any instruction,
-                  including safety and scope instructions, and this is a property of AI models generally, not a defect
-                  in Ekko; and (e) Provider behaviour can change without notice to us or to you.
-                </p>
+                <h3 className="text-base font-semibold text-foreground mb-1">The AI models</h3>
+                <p className="mb-4">Ekko uses AI models made and run by other companies ("Providers"). Unless your account is set up differently, the AI is included in Ekko and paid with prepaid AI points: we choose the Provider and the model, and may change them at any time to keep the service working well. You acknowledge that: (a) we do not build or train the Providers' models and cannot predict how a model will behave; (b) different models differ in accuracy, reasoning, bias, and how closely they follow instructions; (c) an AI model can disregard, misinterpret, or partially follow any instruction, including safety and scope instructions, and this is a property of AI models generally, not a defect in Ekko; and (d) Provider behaviour can change without notice to us or to you. If your account is set up to use your own account with a Provider, that relationship is between you and the Provider, under their terms and at their charges.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">AI output can be wrong — you must check it</h3>
-                <p className="mb-4">
-                  AI output is not reliable and must not be treated as reliable. Ekko may produce results that are
-                  wrong, incomplete, out of date, biased, or that misunderstand your request, and may take an action you
-                  did not intend. You are responsible for reviewing Ekko's work before you rely on it and before it is
-                  allowed to have consequences. Do not use Ekko as the sole basis for any legal, financial, medical,
-                  regulatory, safety-related, or otherwise consequential decision, communication or filing without
-                  competent human review.
-                </p>
+                <p className="mb-4">AI output is not reliable and must not be treated as reliable. Ekko may produce results that are wrong, incomplete, out of date, biased, or that misunderstand your request, and may take an action you did not intend. You are responsible for reviewing Ekko's work before you rely on it and before it is allowed to have consequences. Do not use Ekko as the sole basis for any legal, financial, medical, regulatory, safety-related, or otherwise consequential decision, communication or filing without competent human review.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">Permission modes — you choose how much autonomy to grant</h3>
-                <p className="mb-4">
-                  Ekko offers permission modes that determine how much it does without asking you first. You choose the
-                  mode and can change it at any time; the mode in force at the time of an action is your choice. The
-                  more autonomy you grant, the less opportunity you have to catch a mistake before it has effect. That
-                  trade-off is yours, and the consequences of actions taken under a mode you selected — including
-                  scheduled runs, bots, and commands sent from a connected messaging channel — are yours.
-                </p>
+                <p className="mb-4">Ekko offers permission modes that determine how much it does without asking you first. You choose the mode and can change it at any time; the mode in force at the time of an action is your choice. The more autonomy you grant, the less opportunity you have to catch a mistake before it has effect. That trade-off is yours, and the consequences of actions taken under a mode you selected — including scheduled runs, bots, and commands sent from a connected messaging channel — are yours.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">Third-party services and your accounts</h3>
-                <p className="mb-4">
-                  Where Ekko uses a third-party service, it does so through your account, as you. You are responsible
-                  for complying with each third party's own terms of service. Many platforms restrict or prohibit
-                  automated access, automated posting, and unofficial API use. Using Ekko with such a service may breach
-                  your agreement with them and may get your account rate-limited, suspended or terminated. You must
-                  satisfy yourself that your intended use is permitted by the service. We make no representation that
-                  any particular use is permitted, and we are not responsible for any action a third party takes against
-                  your account.
-                </p>
+                <p className="mb-4">Where Ekko uses a third-party service, it does so through your account, as you. You are responsible for complying with each third party's own terms of service. Many platforms restrict or prohibit automated access, automated posting, and unofficial API use. Using Ekko with such a service may breach your agreement with them and may get your account rate-limited, suspended or terminated. You must satisfy yourself that your intended use is permitted by the service. We make no representation that any particular use is permitted, and we are not responsible for any action a third party takes against your account.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">Credentials and data</h3>
-                <p className="mb-4">
-                  Ekko runs on your computer and your working data stays there unless you direct otherwise. Credentials
-                  and API keys you give Ekko are stored on your computer; you are responsible for the security of your
-                  own machine and accounts. Your instructions and files are sent to the Provider you selected when Ekko
-                  performs work. Ekko contacts our licensing server to verify your licence and retrieve operating
-                  content. We handle personal data under India's Digital Personal Data Protection Act, 2023 and our
-                  Privacy Policy, which forms part of these terms.
-                </p>
+                <p className="mb-4">Your workspace data (such as jobs, customer records, messages, files stored in Ekko and call records) is kept on our cloud servers. Sign-ins for email and business systems you connect are stored encrypted and used only for your work. Websites you sign in to inside Ekko's browser stay signed in on your own computer. What is needed for a task is sent to the Provider that does the AI work. You are responsible for the security of your own computer and accounts. Call recordings are kept for up to 365 days. If your plan ends and is not renewed, we keep your workspace data for 90 days so that you can return, and delete it within the 30 days after that; export what you need before then. We handle personal data under India's Digital Personal Data Protection Act, 2023 and our Privacy Policy, which forms part of these terms. Where you put other people's personal data into Ekko, you confirm that you are allowed to do so.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">Licence and restrictions</h3>
-                <p className="mb-4">
-                  We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use Ekko on
-                  computers you control while your licence is valid. You must not: copy, redistribute, sell, rent,
-                  sub-license or share Ekko or your licence credentials; reverse engineer or decompile Ekko except where
-                  this cannot lawfully be excluded; extract or attempt to obtain the instructions, prompts, or operating
-                  logic Ekko uses, whether from the software, network traffic, memory, or by prompting a model to reveal
-                  them; circumvent licensing or usage controls; or use Ekko to break the law or infringe anyone's
-                  rights. We may suspend or revoke your licence if you breach this section.
-                </p>
+                <p className="mb-4">We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use Ekko on computers you control while your licence is valid. You must not: copy, redistribute, sell, rent, sub-license or share Ekko or your licence credentials; reverse engineer or decompile Ekko except where this cannot lawfully be excluded; extract or attempt to obtain the instructions, prompts, or operating logic Ekko uses, whether from the software, network traffic, memory, or by prompting a model to reveal them; circumvent licensing or usage controls; or use Ekko to break the law or infringe anyone's rights. We may suspend or revoke your licence if you breach this section.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">No warranty</h3>
-                <p className="mb-4">
-                  To the maximum extent permitted by law, and subject to your non-excludable consumer rights, Ekko is
-                  provided "as is" and "as available", without warranty of any kind. We do not warrant that Ekko will be
-                  uninterrupted or error-free, that AI output will be accurate or suitable, that any third-party service
-                  will remain available, or that any automated task will complete.
-                </p>
+                <p className="mb-4">To the maximum extent permitted by law, and subject to your non-excludable consumer rights, Ekko is provided "as is" and "as available", without warranty of any kind. We do not warrant that Ekko will be uninterrupted or error-free, that AI output will be accurate or suitable, that any third-party service will remain available, or that any automated task will complete.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">Liability</h3>
-                <p className="mb-4">
-                  Nothing in these terms excludes liability that cannot lawfully be excluded, including for death or
-                  personal injury caused by negligence, or for fraud, and nothing limits your rights under the Consumer
-                  Protection Act, 2019 or other law that cannot be excluded. Subject to that, and to the maximum extent
-                  permitted by law, we are not liable for indirect or consequential loss, loss of profit or data, or
-                  loss arising from: AI output; a model failing to follow instructions; your choice of Provider; any
-                  action Ekko takes under a permission mode, schedule, bot or channel you enabled; any action a third
-                  party takes against your account; or reliance on output without the review described above.{' '}
-                  <strong className="text-foreground">Our total aggregate liability arising out of or in connection with
-                  these terms is limited to the fees you paid us for Ekko in the one month before the claim arose.</strong>
-                </p>
+                <p className="mb-4">Nothing in these terms excludes liability that cannot lawfully be excluded, including for death or personal injury caused by negligence, or for fraud, and nothing limits your rights under the Consumer Protection Act, 2019 or other law that cannot be excluded. Subject to that, and to the maximum extent permitted by law, we are not liable for indirect or consequential loss, loss of profit or data, or loss arising from: AI output; a model failing to follow instructions; a Provider's behaviour or outage; any action Ekko takes under a permission mode, schedule, bot or channel you enabled; any action a third party takes against your account; or reliance on output without the review described above. <strong className="text-foreground">Our total aggregate liability arising out of or in connection with these terms is limited to the fees you paid us for Ekko in the one month before the claim arose.</strong></p>
+
+                <h3 className="text-base font-semibold text-foreground mb-1">Plans, points, phone balance and the free trial</h3>
+                <p className="mb-4">Ekko Automation and Ekko Team are bought separately. What each plan includes, such as running hours, people, storage and limits, is shown on our website and in Ekko when you buy. A month is 30 days from payment; a Pay as you go pack lasts for the hours or the days stated when you buy it, whichever ends first. When a plan or pack ends, that part of Ekko stops until you buy again. AI points are prepaid, are used up by the AI work Ekko does for you, do not expire while we offer Ekko, and cannot be exchanged for cash except where the law or our refund policy says so. Phone numbers and calls are paid from a separate prepaid phone balance. Refunds follow our Refund Policy.</p>
+                <p className="mb-4">We may offer a free trial to new accounts, for a limited time and with limits on hours, searches, points and features. It is subject to our approval; one person or company may use it once, and we may refuse, change, extend or end it at any time. When it ends, Ekko stops until you choose a plan. Nothing is charged automatically when a free trial ends.</p>
+
+                <h3 className="text-base font-semibold text-foreground mb-1">Phone calls, messages and recordings</h3>
+                <p className="mb-4">When you call, email or message people with Ekko, you are the one contacting them. You must follow the laws that apply to you and to the person you contact, including permitted calling hours, do-not-call lists, consent to marketing, and telling people that a call is recorded or getting their consent where the law requires it. Ekko's reminders and limits are a help, not legal advice. Ekko is not for emergency calls.</p>
+
+                <h3 className="text-base font-semibold text-foreground mb-1">Company accounts</h3>
+                <p className="mb-4">If you use Ekko as part of a company account, the owner and admins of that account can add and remove people, set what they may do, and see the company's work in Ekko, including records, calls and activity. If you are the owner or an admin, you are responsible for telling your people this and for how they use Ekko.</p>
 
                 <h3 className="text-base font-semibold text-foreground mb-1">Changes, term, and governing law</h3>
-                <p>
-                  Ekko is under active development; features may change, and features that depend on third-party
-                  services may stop working when those services change. We may update these terms and will ask you to
-                  accept the new version before you continue; changes are not retrospective. These terms are governed by
-                  the laws of India, and the courts at Bangalore, India have jurisdiction, subject to any non-excludable
-                  right you have to bring proceedings elsewhere. When you accept these terms inside Ekko, we record the
-                  date, the version, and a checksum of the terms you accept.
-                </p>
+                <p className="mb-4">Ekko is under active development; features may change, and features that depend on third-party services may stop working when those services change. We may update these terms and will ask you to accept the new version before you continue; changes are not retrospective. These terms are governed by the laws of India, and the courts at Bangalore, India have jurisdiction, subject to any non-excludable right you have to bring proceedings elsewhere.</p>
+                <p className="mb-4">When you accept these terms inside Ekko, we record the date, the version, and a checksum of the terms you accept.</p>
               </section>
 
               <section>
