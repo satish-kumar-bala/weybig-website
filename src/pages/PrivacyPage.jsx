@@ -9,7 +9,7 @@ function PrivacyPage() {
       </Helmet>
 
       {}
-      <Legal title="Privacy Policy" updated="Last updated: 20 December 2026" lede="How Weybig collects, uses and protects your information.">
+      <Legal title="Privacy Policy" updated="Last updated: 22 December 2026" lede="How Weybig collects, uses and protects your information.">
 
             <div className="space-y-8 text-sm leading-7 text-muted-foreground">
               <section>
@@ -176,6 +176,55 @@ function PrivacyPage() {
                   <li>
                     <strong className="text-foreground">Account and device information.</strong> We receive your account, plan and usage
                     information, and a device identifier used to check your access and prevent unauthorised sharing.
+                  </li>
+                </ul>
+              </section>
+
+              <section className="border border-border rounded-lg p-6 bg-muted/30">
+                <h2 className="text-xl font-semibold text-foreground mb-2">
+                  Handy — Android app and the Handy plugin
+                </h2>
+                <p>
+                  Handy is an Android app that does work on your phone for you, with bots you set up. Where the AI runs
+                  depends on the choice you make for each bot.
+                </p>
+                <ul className="list-disc pl-6 space-y-1 mt-3">
+                  <li>
+                    <strong className="text-foreground">Reading the screen.</strong>{' '}
+                    Handy uses Android's Accessibility service to read what is on the screen and to tap and type, only to
+                    do the tasks you or your bots start. Your recordings (Record &amp; play) and your bots and their chats
+                    are kept on your phone.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">"On this phone" AI.</strong>{' '}
+                    Bots set to use the phone's own AI work entirely on the phone. Nothing they read leaves the phone.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">"My AI subscription" and the Handy plugin.</strong>{' '}
+                    If you connect Handy to your own AI tool on your computer (such as Claude Code or Codex, with the
+                    Handy plugin), the task and the screen text it needs go from your phone to your computer. On the same
+                    Wi-Fi they go directly. Otherwise they pass through our small link server, which only passes messages
+                    between your phone and your computer and keeps none of their content. To keep the link working it
+                    stores a random link ID, a scrambled form of the phone's secret and connection times (connections for
+                    up to 3 hours, the link for up to 90 days after it was last used). Your AI tool's maker processes the
+                    content under its own terms and your own plan.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Cloud AI (paid with points).</strong>{' '}
+                    For bots that use our cloud AI, your instruction and what is on the screen are sent to our servers and
+                    to the third-party AI providers that process them. We keep a record of each step so we can fix
+                    problems: the full step for 7 days and a short summary for 14 days, after which they are deleted
+                    automatically.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Account and points.</strong>{' '}
+                    For the cloud AI we keep your email address, your signed-in devices and your points history, so your
+                    balance and purchases are correct. Payments are handled by our payment provider; we do not see or
+                    store your card details.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Handy never sends, pays, buys or deletes on its own.</strong>{' '}
+                    Messages are put in Drafts or shown to you first, unless you choose "Approve for me" for a bot.
                   </li>
                 </ul>
               </section>
