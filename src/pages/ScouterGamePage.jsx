@@ -697,8 +697,8 @@ function WeeklyChallenge() {
   const streak = streakOf(results);
   return <div className="sg">
       <Helmet>
-        <title>Scouter Pot Challenge — free snooker skill game | Weybig</title>
-        <meta name="description" content="A free snooker skill game from Scouter. Ten tables, one week, the same tables for everyone. Top 3 each week win Scouter goodies. No purchase needed." />
+        <title>Scouter games — free snooker & pool games, weekly prizes | Weybig</title>
+        <meta name="description" content="Free snooker and pool games from Scouter: Pot Rush 3D (snooker and pool, race the ghosts or a friend) and the weekly Pot Challenge, where the top 3 win Scouter goodies. No purchase needed." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
       </Helmet>
@@ -722,14 +722,14 @@ function WeeklyChallenge() {
       {phase === 'intro' && <main className="sg-intro">
           {}
           <section className="sg-pick">
-            <p className="sg-eyebrow">Scouter games · free · no purchase needed</p>
+            <p className="sg-eyebrow">Scouter games · snooker &amp; pool · free · no purchase needed</p>
             <h1>Pick your game</h1>
             <div className="sg-games">
               <a className="sg-game sg-game-3d" href="/scouter/game">
                 <img src="/images/scouter/pot-rush-3d.webp" alt="Pot Rush 3D: a snooker table in 3D, ready for the break." />
                 <div className="sg-game-body">
                   <span className="sg-badge">3D · just for fun</span>
-                  <h2>Pot Rush 3D</h2>
+                  <h2>Pot Rush 3D · snooker &amp; pool</h2>
                   <p>Real 3D snooker and pool. Race the ghosts, or play a friend.</p>
                   <span className="sg-cta">Play Pot Rush 3D</span>
                 </div>
@@ -738,7 +738,7 @@ function WeeklyChallenge() {
                 <img src="/images/scouter/scouter-character-aiming.webp" alt="The Scouter character in a purple cap lining up a snooker shot, with a green aim line to the pocket." />
                 <div className="sg-game-body">
                   <span className="sg-badge sg-badge-gold">Weekly · win goodies</span>
-                  <h2>Pot Challenge</h2>
+                  <h2>Pot Challenge · snooker</h2>
                   <p>Ten tables, the same for everyone this week. Pot the ringed ball. Top 3 win Scouter goodies.</p>
                   <button type="button" className="sg-cta" onClick={start}>Play Pot Challenge</button>
                 </div>

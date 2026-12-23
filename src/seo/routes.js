@@ -90,16 +90,16 @@ export const ROUTES = [{
     name: 'Scouter',
     category: 'SportsApplication'
   },
-  title: 'Scouter for smart glasses — AI shot coach for snooker & pool | Join the waitlist',
+  title: 'Scouter for smart glasses — AI shot coach for snooker, pool & cue sports | Join the waitlist',
   description: 'Scouter for smart glasses: wear them, play, and see the easiest shot and the exact line to aim in your view. In development. Join the waitlist for early access, launch offers, contests and events.',
   h1: 'Scouter — the line, right in your glasses',
-  blurb: 'Scouter is an AI shot coach for snooker and pool, made for smart glasses. You wear the glasses and play: Scouter shows the easiest pot first, with the exact line to aim, in your view, while both hands stay on the cue. It is in development; the phone version is only a prototype. Join the waitlist for early access, founding-member offers, contests and events.',
+  blurb: 'Scouter is an AI shot coach for snooker, pool and other cue sports, made for smart glasses. You wear the glasses and play: Scouter shows the easiest pot first, with the exact line to aim, in your view, while both hands stay on the cue. It is in development; the phone version is only a prototype. Join the waitlist for early access, founding-member offers, contests and events.',
   priority: '0.8'
 }, {
   path: '/scouter/game',
   share: 'scouter',
-  title: 'Scouter Pot Challenge — free snooker skill game | Weybig',
-  description: 'A free snooker skill game from Scouter. Ten tables a week, the same for everyone. Top 3 each week win Scouter goodies. No purchase needed.',
+  title: 'Scouter games — free snooker & pool games, weekly prizes | Weybig',
+  description: 'Free snooker and pool games from Scouter: Pot Rush 3D (snooker and pool, race the ghosts or a friend) and the weekly Pot Challenge, where the top 3 win Scouter goodies. No purchase needed.',
   h1: 'Scouter Pot Challenge',
   blurb: 'Ten tables, one week, the same tables for everyone. Pot the ringed ball, build streaks and use the Scouter Lens to see the full line. Free to play; the top 3 each week win Scouter goodies.',
   priority: '0.6'

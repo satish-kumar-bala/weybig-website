@@ -1,6 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { WAITLIST_URL, SCOUTER_GOOGLE_CLIENT_ID } from '@/config/scouter.js';
+// Where the visitor came from: ?from=... (our own links) or an ad tag
+// (?utm_source=instagram&utm_campaign=scouter_test1 -> "instagram.scouter_test1").
+function visitSource() {
+  const q = new URLSearchParams(window.location.search);
+  const from = q.get('from');
+  if (from) return from;
+  const s = q.get('utm_source') || '';
+  const c = q.get('utm_campaign') || '';
+  return [s, c].filter(Boolean).join('.');
+}
 async function api(body) {
   const r = await fetch(WAITLIST_URL, {
     method: 'POST',
@@ -91,7 +101,7 @@ const FAQ = [{
   a: 'Securely through Razorpay: scan the UPI QR code with GPay, PhonePe or Paytm, use your UPI app on your phone, or pay by card or netbanking. Pre-orders are in Indian rupees for now.'
 }, {
   q: 'Snooker or pool?',
-  a: 'Built for snooker first, with pool games next. It works at a club, at home or in a hall.'
+  a: 'Both. Scouter is for snooker, pool and other cue sports. It works at a club, at home or in a hall.'
 }, {
   q: 'Do I need special equipment?',
   a: 'Yes, smart glasses: Scouter is made to be worn while you play. We will announce which glasses it works with before launch. The glasses are not part of the ₹200 pre-order.'
@@ -205,7 +215,7 @@ function JoinForm({
         ref: rf = '',
         hp: h = ''
       } = latest.current;
-      const source = new URLSearchParams(window.location.search).get('from') || '';
+      const source = visitSource();
       const d = await api({
         action: 'join',
         firstName: name,
@@ -283,7 +293,7 @@ function JoinForm({
     if (!email.trim()) return setError('Please enter your email.');
     setBusy(true);
     try {
-      const source = new URLSearchParams(window.location.search).get('from') || '';
+      const source = visitSource();
       const fields = {
         firstName: firstName.trim(),
         email: email.trim(),
@@ -601,7 +611,7 @@ export default function ScouterPage() {
   };
   return <>
       <Helmet>
-        <title>Scouter for smart glasses — AI shot coach for snooker & pool | Join the waitlist</title>
+        <title>Scouter for smart glasses — AI shot coach for snooker, pool & cue sports | Join the waitlist</title>
         <meta name="description" content="Scouter for smart glasses: wear them, play, and see the easiest shot and the exact line to aim in your view. Join the waitlist free, or pre-order for ₹200 for early access, exclusive events, rewards and a launch discount." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -634,7 +644,7 @@ export default function ScouterPage() {
           <AimLine />
           <div className="sc-hero-inner">
             <div className="sc-hero-copy">
-              <p className="sc-eyebrow">Scouter · for smart glasses · snooker &amp; pool</p>
+              <p className="sc-eyebrow">Scouter · for smart glasses · snooker, pool &amp; cue sports</p>
               <h1>
                 The line,
                 <br />
