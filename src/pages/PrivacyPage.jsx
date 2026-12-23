@@ -9,7 +9,7 @@ function PrivacyPage() {
       </Helmet>
 
       {}
-      <Legal title="Privacy Policy" updated="Last updated: 22 December 2026" lede="How Weybig collects, uses and protects your information.">
+      <Legal title="Privacy Policy" updated="Last updated: 23 December 2026" lede="How Weybig collects, uses and protects your information.">
 
             <div className="space-y-8 text-sm leading-7 text-muted-foreground">
               <section>
@@ -154,8 +154,15 @@ function PrivacyPage() {
                   <li>
                     <strong className="text-foreground">AI is included.</strong> You do not need your own AI account or key. Your
                     instructions and the content a task needs go through our servers to third-party AI providers. Records of
-                    the work Ekko did are kept so that you can review it and we can fix problems. They are deleted
-                    automatically after 90 days, and backup copies within a further 30 days.
+                    the work Ekko did (each job, its result and any error) are kept so that you can review it and we can fix
+                    problems. They are deleted automatically after 90 days, and backup copies within a further 30 days.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Step-by-step records only with your agreement.</strong> Normally we
+                    do not record each step of your jobs. If you report a problem, we may ask whether we can keep a
+                    detailed record of each step of your jobs for a limited time to find it. We switch this on only for your
+                    account and only after you agree, and switch it off again when the problem is found. These records have
+                    passwords and keys removed, are kept on our cloud servers, and are deleted automatically after 90 days.
                   </li>
                   <li>
                     <strong className="text-foreground">What you keep in Ekko is stored in our cloud.</strong> This includes your
