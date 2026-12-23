@@ -90,7 +90,7 @@ export default function HomePage() {
               <span>edit video.</span>
               <span>run a business.</span>
               <span>need legal help.</span>
-              <span>play snooker.</span>
+              <span>play snooker and pool.</span>
             </span>
           </>} lede="Focused, affordable software for education, law, creative work and AI-run operations — each one does one real job, and does it well." chips={<>
             <span className="chip"><b>Vexel T</b> free for teachers</span>
@@ -107,7 +107,7 @@ export default function HomePage() {
 
       <div className="marq" aria-hidden="true">
         <div className="marq-in">
-          {['Grading', 'Legal help', 'Video editing', 'AI employee', 'Snooker coaching', 'Content creation', 'Grading', 'Legal help', 'Video editing', 'AI employee', 'Snooker coaching', 'Content creation'].map((t, i) => <span key={i}>{t}</span>)}
+          {['Grading', 'Legal help', 'Video editing', 'AI employee', 'Snooker & pool coaching', 'Content creation', 'Grading', 'Legal help', 'Video editing', 'AI employee', 'Snooker & pool coaching', 'Content creation'].map((t, i) => <span key={i}>{t}</span>)}
         </div>
       </div>
 
