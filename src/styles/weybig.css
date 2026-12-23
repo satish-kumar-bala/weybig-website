@@ -1172,3 +1172,25 @@ html {
     opacity: 1;
   }
 }
+
+/* Home: small Scouter waitlist card above Ekko (23-Dec) */
+.wb .sc-strip-sec { padding-top: clamp(28px, 4vw, 48px); padding-bottom: 0; }
+.wb .sc-strip { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(18px, 3vw, 36px);
+  background: var(--wb-ink); color: #fff; border-radius: var(--wb-radius); overflow: hidden; text-decoration: none;
+  box-shadow: var(--wb-shadow); border: 1px solid rgba(61, 245, 224, .18); transition: transform .3s, box-shadow .3s; }
+.wb .sc-strip:hover { transform: translateY(-2px); box-shadow: 0 24px 60px rgba(7, 20, 25, .22); }
+.wb .sc-strip:focus-visible { outline: 3px solid var(--wb-neon); outline-offset: 3px; }
+.wb .sc-strip-img { position: relative; align-self: stretch; min-height: 180px; }
+.wb .sc-strip-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wb .sc-strip-tag { position: absolute; left: 10px; bottom: 10px; font-size: 11px; letter-spacing: .04em; color: rgba(255, 255, 255, .85);
+  background: rgba(7, 20, 25, .6); padding: 3px 8px; border-radius: 999px; }
+.wb .sc-strip-body { padding: clamp(18px, 3vw, 32px) clamp(18px, 3vw, 32px) clamp(18px, 3vw, 32px) 0; }
+.wb .sc-strip-body .eyebrow { color: var(--wb-neon); }
+.wb .sc-strip-body h2 { color: #fff; font-size: clamp(22px, 2.6vw, 30px); margin: 4px 0 8px; text-wrap: balance; }
+.wb .sc-strip-body p { color: rgba(255, 255, 255, .78); font-size: 15.5px; max-width: 52ch; margin: 0 0 16px; }
+@media (max-width: 760px) {
+  .wb .sc-strip { grid-template-columns: 1fr; }
+  .wb .sc-strip-img { min-height: 0; aspect-ratio: 16 / 9; }
+  .wb .sc-strip-body { padding: 0 20px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .wb .sc-strip, .wb .sc-strip:hover { transition: none; transform: none; } }

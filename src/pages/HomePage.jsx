@@ -75,6 +75,25 @@ function EkkoSection() {
       </div>
     </section>;
 }
+/** Small Scouter waitlist card above Ekko (founder 23-Dec): clear, not big, with the glasses picture. */
+function ScouterWaitlistStrip() {
+  return <section className="sec sc-strip-sec" aria-labelledby="sc-strip-h">
+      <div className="wrap">
+        <Link className="sc-strip rv" to="/scouter?from=home">
+          <div className="sc-strip-img">
+            <img src="/images/scouter/scouter-glasses-player-view.webp" alt="The player's view through Scouter smart glasses: the cue lines up behind the white ball, and a glowing line shows the path to the red and on to the pocket." width="1600" height="960" loading="lazy" />
+            <span className="sc-strip-tag">Concept image</span>
+          </div>
+          <div className="sc-strip-body">
+            <p className="eyebrow">Scouter · in development</p>
+            <h2 id="sc-strip-h">Join the Scouter waitlist</h2>
+            <p>An AI shot coach for smart glasses: see the aiming line for snooker and pool, right in your view. Free to join, launch news by email.</p>
+            <span className="btn btn-glow">Join the waitlist <span className="arr">→</span></span>
+          </div>
+        </Link>
+      </div>
+    </section>;
+}
 export default function HomePage() {
   return <WbLayout>
       <Helmet>
@@ -94,7 +113,7 @@ export default function HomePage() {
             </span>
           </>} lede="Focused, affordable software for education, law, creative work and AI-run operations — each one does one real job, and does it well." chips={<>
             <span className="chip"><b>Vexel T</b> free for teachers</span>
-            <span className="chip"><b>Scouter</b> for smart glasses, pre-order open</span>
+            <span className="chip"><b>Scouter</b> for smart glasses, waitlist open</span>
             <a className="chip" href="/scouter/game/?weekly=1" style={{
         color: 'inherit',
         textDecoration: 'none'
@@ -110,6 +129,8 @@ export default function HomePage() {
           {['Grading', 'Legal help', 'Video editing', 'AI employee', 'Snooker & pool coaching', 'Content creation', 'Grading', 'Legal help', 'Video editing', 'AI employee', 'Snooker & pool coaching', 'Content creation'].map((t, i) => <span key={i}>{t}</span>)}
         </div>
       </div>
+
+      <ScouterWaitlistStrip />
 
       <EkkoSection />
 
