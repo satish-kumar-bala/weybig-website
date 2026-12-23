@@ -98,8 +98,8 @@ export const ROUTES = [{
 }, {
   path: '/scouter/game',
   share: 'scouter',
-  title: 'Scouter Pot Challenge — free snooker skill game | Weybig',
-  description: 'A free snooker skill game from Scouter. Ten tables a week, the same for everyone. Top 3 each week win Scouter goodies. No purchase needed.',
+  title: 'Scouter games — free snooker & pool games, weekly prizes | Weybig',
+  description: 'Free snooker and pool games from Scouter: Pot Rush 3D (snooker and pool, race the ghosts or a friend) and the weekly Pot Challenge, where the top 3 win Scouter goodies. No purchase needed.',
   h1: 'Scouter Pot Challenge',
   blurb: 'Ten tables, one week, the same tables for everyone. Pot the ringed ball, build streaks and use the Scouter Lens to see the full line. Free to play; the top 3 each week win Scouter goodies.',
   priority: '0.6'
