@@ -184,8 +184,7 @@ function Done({
       </p>
       <div className="wl-pos">#{done.position}</div>
       <p className="wl-blurb">
-        Your place on the {info.name} waitlist.
-        {done.verified || done.googleCredential ? '' : ' We sent you an email — tap the link in it to confirm your place.'}
+        Your place on the {info.name} waitlist. That's it, you're done.
       </p>
       {done.googleCredential && !done.phoneGiven && <AddPhone info={info} done={done} />}
       <p className="wl-foot">

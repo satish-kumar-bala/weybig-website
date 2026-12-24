@@ -442,7 +442,6 @@ function Joined({
       <p>
         {result.paid ? 'Your ₹200 pre-order is confirmed: early access, exclusive events, rewards and discounts are yours. Refundable until launch.' : 'We will email you the launch news.'}
       </p>
-      {!result.verified && !result.googleCredential && <p className="sc-check">📩 Check your inbox and tap <strong>Confirm my email</strong> — it confirms your place as a real player.</p>}
       {result.googleCredential && !result.phoneGiven && !result.paid && <AddPhone result={result} />}
       <button type="button" className="sc-ghost" onClick={share}>
         {copied ? 'Link copied' : 'Share with a friend who plays'}
