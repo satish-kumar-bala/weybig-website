@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useParams } from 'react-router-dom';
 import { WAITLIST_URL, WAITLIST_GOOGLE_CLIENT_ID } from '@/config/scouter.js';
+import { visitSource, IN_APP, track, useTrackForm } from '@/lib/track.js';
 async function api(body) {
   const r = await fetch(WAITLIST_URL, {
     method: 'POST',
@@ -18,8 +19,17 @@ async function api(body) {
   }
   return d;
 }
-const IN_APP = typeof navigator !== 'undefined' && /FBAN|FBAV|Instagram|LinkedInApp|Line\//i.test(navigator.userAgent || '');
+// A visitor from an ad (utm tag) gets the short form: no referral code box unless the link carries one.
+const FROM_AD = typeof window !== 'undefined' && (() => { const q = new URLSearchParams(window.location.search); return !!q.get('utm_source') && !q.get('ref'); })();
 const SHOWCASE = {
+  scouter: {
+    art: '/images/scouter/scouter-glasses-player-view.webp',
+    banner: '/images/scouter/scouter-glasses-player-view.webp',
+    alt: "Concept image: the player's view through Scouter smart glasses, with a glowing line from the cue ball to the red and on to the pocket.",
+    concept: true,
+    heading: 'What Scouter does for you',
+    points: [['🎯', 'The line, in your view', 'See the aiming line from the cue ball to the pocket, right in your glasses.'], ['🎱', 'The easiest pot first', 'Scouter picks the easiest ball to pot and shows it.'], ['🙌', 'Both hands on the cue', 'Made for smart glasses: nothing to hold while you play.'], ['🛠️', 'In development', 'The phone version is only our prototype. Join to hear first when it launches.']]
+  },
   handy: {
     art: '/images/handy/handy-card.webp',
     banner: '/images/handy/handy-banner.webp',
@@ -36,8 +46,9 @@ const CSS = `
 .wl-logo i{font-style:normal;width:28px;height:28px;border-radius:8px;background:#3DF5E0;color:#022A26;display:grid;place-items:center;font-size:15px}
 .wl-main{flex:1;width:100%;display:flex;align-items:center;justify-content:center}
 .wl-main.wl-has{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:"art card" "feats card";gap:22px 40px;max-width:1040px;align-items:start;padding-top:12px}
-.wl-art{grid-area:art;margin:0}
-.wl-art img{display:block;width:100%;max-width:440px;margin:0 auto;border-radius:22px;box-shadow:0 20px 60px rgba(123,92,240,.28)}
+.wl-art{grid-area:art;margin:0;position:relative}
+.wl-concept{position:absolute;left:12px;bottom:12px;background:rgba(5,13,16,.75);color:#e8f6f4;font-size:12px;padding:4px 9px;border-radius:999px}
+.wl-art img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:22px;box-shadow:0 20px 60px rgba(123,92,240,.28)}
 .wl-feats{grid-area:feats;max-width:440px;margin:0 auto;width:100%}
 .wl-feats h2{font-size:18px;margin:0 0 12px;color:#e8f6f4}
 .wl-feats ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -87,6 +98,8 @@ export default function WaitlistPage() {
   const [info, setInfo] = useState(null);
   const [loadErr, setLoadErr] = useState('');
   const [done, setDone] = useState(null);
+  const cardRef = useRef(null);
+  useTrackForm(cardRef);
   const [verifyMsg, setVerifyMsg] = useState('');
   useEffect(() => {
     api({
@@ -129,8 +142,9 @@ export default function WaitlistPage() {
             <source media="(max-width:860px)" srcSet={show.banner} />
             <img src={show.art} alt={show.alt} width="414" height="414" />
           </picture>
+          {show.concept && <figcaption className="wl-concept">Concept image</figcaption>}
         </figure>}
-      <div className="wl-card">
+      <div className="wl-card" ref={cardRef}>
         {loadErr ? <>
             <p className="wl-kicker">Weybig</p>
             <p className="wl-tag">{loadErr}</p>
@@ -147,7 +161,7 @@ export default function WaitlistPage() {
                 {info.count > 0 && <p className="wl-count">
                     <b>{info.count.toLocaleString('en-IN')}</b> {info.count === 1 ? 'person has' : 'people have'} joined
                   </p>}
-                <JoinForm info={info} onJoined={setDone} />
+                <JoinForm info={info} onJoined={(d) => { track('joined'); setDone(d); }} />
               </>}
           </>}
       </div>
@@ -250,7 +264,7 @@ function JoinForm({
         ref: rf = '',
         hp: h = ''
       } = latest.current;
-      const source = new URLSearchParams(window.location.search).get('from') || '';
+      const source = visitSource();
       const d = await api({
         action: 'join',
         product: info.id,
@@ -328,7 +342,7 @@ function JoinForm({
     if (!email.trim()) return setError('Please enter your email.');
     setBusy(true);
     try {
-      const source = new URLSearchParams(window.location.search).get('from') || '';
+      const source = visitSource();
       const d = await api({
         action: 'join',
         product: info.id,
@@ -392,7 +406,7 @@ function JoinForm({
         </span>
         <input type="tel" value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" placeholder="+91 98765 43210" maxLength={20} />
       </label>
-      <label className="wl-f">
+      {!FROM_AD && <label className="wl-f">
         <span>
           Referral code <em>(optional)</em>
         </span>
@@ -400,7 +414,7 @@ function JoinForm({
         textTransform: 'uppercase',
         letterSpacing: '.08em'
       }} />
-      </label>
+      </label>}
       <input className="wl-hp" tabIndex={-1} autoComplete="off" value={hp} onChange={e => setHp(e.target.value)} aria-hidden="true" name="website" />
       {error && <p className="wl-err" role="alert">
           {error}

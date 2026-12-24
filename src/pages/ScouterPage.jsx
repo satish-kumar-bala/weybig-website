@@ -1,16 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { WAITLIST_URL, SCOUTER_GOOGLE_CLIENT_ID } from '@/config/scouter.js';
-// Where the visitor came from: ?from=... (our own links) or an ad tag
-// (?utm_source=instagram&utm_campaign=scouter_test1 -> "instagram.scouter_test1").
-function visitSource() {
-  const q = new URLSearchParams(window.location.search);
-  const from = q.get('from');
-  if (from) return from;
-  const s = q.get('utm_source') || '';
-  const c = q.get('utm_campaign') || '';
-  return [s, c].filter(Boolean).join('.');
-}
+import { visitSource, IN_APP, track, useTrackForm } from '@/lib/track.js';
 async function api(body) {
   const r = await fetch(WAITLIST_URL, {
     method: 'POST',
@@ -239,7 +230,7 @@ function JoinForm({
     }
   };
   useEffect(() => {
-    if (!SCOUTER_GOOGLE_CLIENT_ID || compact) return;
+    if (!SCOUTER_GOOGLE_CLIENT_ID || compact || IN_APP) return;
     const onCredential = resp => {
       try {
         const payload = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
@@ -354,7 +345,7 @@ function JoinForm({
     }
   };
   return <form className="sc-form" onSubmit={submit} noValidate>
-      {SCOUTER_GOOGLE_CLIENT_ID && !compact && !google && <>
+      {SCOUTER_GOOGLE_CLIENT_ID && !compact && !google && !IN_APP && <>
           <div ref={gBtn} className="sc-gbtn" />
           {mode === 'free' && <p className="sc-gnote sc-gone">Pick your Google account and you're on the list: one tap.</p>}
           <div className="sc-or">
@@ -572,6 +563,7 @@ export default function ScouterPage() {
   const [mode, setMode] = useState('free');
   const [verifyMsg, setVerifyMsg] = useState(null);
   const formRef = useRef(null);
+  useTrackForm(formRef);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const token = q.get('verify');
@@ -591,6 +583,7 @@ export default function ScouterPage() {
     window.history.replaceState(null, '', window.location.pathname);
   }, []);
   const onJoined = d => {
+    track('joined');
     setResult(d);
     setWaitlist(w => ({
       count: typeof d.count === 'number' ? Math.max(d.count, w.count || 0) : w.count,

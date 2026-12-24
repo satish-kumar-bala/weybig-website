@@ -127,6 +127,12 @@ function PrivacyPage() {
                   Our website and app use cookies and local storage to remember your preferences and keep you signed in. You
                   can control cookies through your browser settings.
                 </p>
+                <p className="mt-2">
+                  Visitor counts: when you open a page on weybig.com, we count the visit together with the page, the link or
+                  ad you came from, your country (worked out from your device's time zone), and whether you use a phone or a
+                  computer. We store only these counts. We do not store your IP address, your name or email for this, and we
+                  do not use a cookie or any id to recognise you.
+                </p>
               </section>
 
               <section>
