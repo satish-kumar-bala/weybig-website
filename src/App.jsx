@@ -1,6 +1,7 @@
 import React from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop.jsx';
+import { PageViews } from './lib/track.js';
 import HomePage from './pages/HomePage.jsx';
 import ProductsPage from './pages/ProductsPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
@@ -25,6 +26,7 @@ import EkkoBuyPage from './pages/EkkoBuyPage.jsx';
 function App() {
   return <Router>
       <ScrollToTop />
+      <PageViews />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/products" element={<ProductsPage />} />
