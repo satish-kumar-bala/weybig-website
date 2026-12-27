@@ -23,6 +23,7 @@ import EventPage from './pages/EventPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import EkkoRechargePage from './pages/EkkoRechargePage.jsx';
 import EkkoBuyPage from './pages/EkkoBuyPage.jsx';
+import EkkoInterestedPage from './pages/EkkoInterestedPage.jsx';
 function App() {
   return <Router>
       <ScrollToTop />
@@ -35,6 +36,7 @@ function App() {
         <Route path="/edi2" element={<ProductPage key="edi2" id="edi2" />} />
         <Route path="/weybig-l" element={<ProductPage key="weybig-l" id="weybig-l" />} />
         <Route path="/ekko" element={<ProductPage key="ekko" id="ekko" />} />
+        <Route path="/ekko/interested" element={<EkkoInterestedPage />} />
         {}
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/about" element={<AboutPage />} />
