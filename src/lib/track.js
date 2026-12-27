@@ -58,7 +58,7 @@ export function useTrackForm(ref) {
       }, { threshold: 0.3 });
       io.observe(el);
     }
-    const onFocus = () => track('form_started');
+    const onFocus = (e) => { if (!e.target?.closest?.('a')) track('form_started'); }; // a link (e.g. Store button) is not the form
     el.addEventListener('focusin', onFocus);
     return () => { io?.disconnect(); el.removeEventListener('focusin', onFocus); };
   }, [ref]);

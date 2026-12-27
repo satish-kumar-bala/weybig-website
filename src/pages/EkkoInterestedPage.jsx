@@ -14,7 +14,8 @@ async function api(body) {
     body: JSON.stringify(body),
   });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.message || 'Something went wrong. Please try again.');
+  // A problem on our side (list missing, server down) gets a kind message; the visitor can still use the Store button.
+  if (!r.ok) throw new Error(r.status === 400 && d.message ? d.message : "Sorry, that didn't go through. Please try again later, or get Ekko from the Microsoft Store below.");
   return d;
 }
 
