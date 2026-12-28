@@ -527,7 +527,8 @@ function openCheckout(order, email) {
           try {
             const d = await api({
               action: 'preorder_status',
-              email
+              email,
+              closed: true
             });
             done(d.status === 'paid' ? 'paid' : 'not_paid');
           } catch {
@@ -535,6 +536,14 @@ function openCheckout(order, email) {
           }
         }
       }
+    });
+    // A failed attempt: Razorpay keeps the window open for a retry; we tell our server so the owner sees it.
+    rzp.on('payment.failed', () => {
+      api({
+        action: 'preorder_status',
+        email,
+        failed: true
+      }).catch(() => {});
     });
     rzp.open();
   });
