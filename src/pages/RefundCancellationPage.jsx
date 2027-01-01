@@ -127,10 +127,10 @@ function RefundCancellationPage() {
               <section>
                 <h2 className="text-xl font-semibold text-foreground mb-2">10. Pre-orders</h2>
                 <p>
-                  Some products can be pre-ordered before launch, for example the ₹200 Scouter pre-order. You can
+                  Some products can be pre-ordered before launch, for example the Scouter pre-order. You can
                   cancel a pre-order and ask for a refund at any time before the product launches. We refund the
-                  amount paid minus <strong className="text-foreground">₹10</strong> to cover payment gateway and bank
-                  charges; for the ₹200 Scouter pre-order you get ₹190 back. Pre-orders placed before 1 January 2027
+                  amount paid minus the payment gateway and bank charges that we cannot recover, as set out in
+                  section 11, and we tell you the amount before we process the refund. Pre-orders placed before 1 January 2027
                   are refunded in full. Once the product launches, the pre-order becomes the perks and discount
                   promised when you bought it and is no longer refundable. Refunds go back to the original payment
                   method.
