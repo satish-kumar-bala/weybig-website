@@ -9,7 +9,7 @@ function RefundCancellationPage() {
       </Helmet>
 
       {}
-      <Legal title="Refund &amp; Cancellation Policy" updated="Last updated: 13 August 2026" lede="How payments, refunds and cancellations work for Weybig products.">
+      <Legal title="Refund &amp; Cancellation Policy" updated="Last updated: 1 January 2027" lede="How payments, refunds and cancellations work for Weybig products.">
 
             <div className="space-y-8 text-sm leading-7 text-muted-foreground">
               <section>
@@ -125,7 +125,28 @@ function RefundCancellationPage() {
               </section>
 
               <section>
-                <h2 className="text-xl font-semibold text-foreground mb-2">10. Contact</h2>
+                <h2 className="text-xl font-semibold text-foreground mb-2">10. Pre-orders</h2>
+                <p>
+                  Some products can be pre-ordered before launch, for example the ₹200 Scouter pre-order. You can
+                  cancel a pre-order and ask for a refund at any time before the product launches. We refund the
+                  amount paid minus <strong className="text-foreground">₹10</strong> to cover payment gateway and bank
+                  charges; for the ₹200 Scouter pre-order you get ₹190 back. Pre-orders placed before 1 January 2027
+                  are refunded in full. Once the product launches, the pre-order becomes the perks and discount
+                  promised when you bought it and is no longer refundable. Refunds go back to the original payment
+                  method.
+                </p>
+              </section>
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">11. Charges on Refunds</h2>
+                <p>
+                  When we refund a payment, the payment gateway keeps the fee it charged on the original payment, and
+                  banks may add their own charges. Where a refund is approved, these charges that we cannot recover
+                  may be deducted from the amount refunded, and we tell you the amount before we process the refund.
+                  Refunds for duplicate payments, or for payments where access was never activated, are made in full.
+                </p>
+              </section>
+              <section>
+                <h2 className="text-xl font-semibold text-foreground mb-2">12. Contact</h2>
                 <p>For payment, refund, or cancellation questions, contact us at contact@weybig.com.</p>
               </section>
             </div>

@@ -13,6 +13,7 @@ import RechargePage from './pages/RechargePage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import TermsPage from './pages/TermsPage.jsx';
 import RefundCancellationPage from './pages/RefundCancellationPage.jsx';
+import ShippingDeliveryPage from './pages/ShippingDeliveryPage.jsx';
 import DownloadWeybigLPage from './pages/DownloadWeybigLPage.jsx';
 import DemoPage from './pages/DemoPage.jsx';
 import ScouterPage from './pages/ScouterPage.jsx';
@@ -64,6 +65,7 @@ function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/refund-cancellation" element={<RefundCancellationPage />} />
+        <Route path="/shipping-delivery" element={<ShippingDeliveryPage />} />
         <Route path="/download-weybig-l" element={<DownloadWeybigLPage />} />
         <Route path="*" element={<div className="min-h-screen flex items-center justify-center">
               <div className="text-center">

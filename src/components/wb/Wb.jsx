@@ -133,6 +133,7 @@ export function WbFooter() {
               <Link to="/privacy">Privacy Policy</Link>
               <Link to="/terms">Terms of Service</Link>
               <Link to="/refund-cancellation">Refund &amp; Cancellation</Link>
+              <Link to="/shipping-delivery">Shipping &amp; Delivery</Link>
               <a href="mailto:contact@weybig.com">contact@weybig.com</a>
             </div>
           </div>
