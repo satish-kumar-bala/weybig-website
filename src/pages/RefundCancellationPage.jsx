@@ -129,7 +129,7 @@ function RefundCancellationPage() {
                 <p>
                   Some products can be pre-ordered before launch, for example the Scouter pre-order. You can
                   cancel a pre-order and ask for a refund at any time before the product launches. We refund the
-                  amount paid minus the payment gateway and bank charges that we cannot recover, as set out in
+                  amount paid minus the payment gateway, bank and any other charges that we cannot recover, as set out in
                   section 11, and we tell you the amount before we process the refund.
                   Once the product launches, the pre-order becomes the perks and discount
                   promised when you bought it and is no longer refundable. Refunds go back to the original payment
@@ -139,8 +139,9 @@ function RefundCancellationPage() {
               <section>
                 <h2 className="text-xl font-semibold text-foreground mb-2">11. Charges on Refunds</h2>
                 <p>
-                  When we refund a payment, the payment gateway keeps the fee it charged on the original payment, and
-                  banks may add their own charges. Where a refund is approved, these charges that we cannot recover
+                  When we refund a payment, the payment gateway keeps the fee it charged on the original payment,
+                  banks may add their own charges, and other charges such as taxes or currency conversion may apply.
+                  Where a refund is approved, these and any other charges that we cannot recover
                   may be deducted from the amount refunded, and we tell you the amount before we process the refund.
                   Refunds for duplicate payments, or for payments where access was never activated, are made in full.
                 </p>
