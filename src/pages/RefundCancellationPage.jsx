@@ -140,8 +140,8 @@ function RefundCancellationPage() {
                 <h2 className="text-xl font-semibold text-foreground mb-2">11. Charges on Refunds</h2>
                 <p>
                   When we refund a payment, the payment gateway keeps the fee it charged on the original payment,
-                  banks may add their own charges, and other charges such as taxes or currency conversion may apply.
-                  Where a refund is approved, these and any other charges that we cannot recover
+                  banks may add their own charges, and other charges may apply.
+                  Where a refund is approved, these charges that we cannot recover
                   may be deducted from the amount refunded, and we tell you the amount before we process the refund.
                   Refunds for duplicate payments, or for payments where access was never activated, are made in full.
                 </p>
