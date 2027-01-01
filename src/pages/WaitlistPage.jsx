@@ -25,6 +25,8 @@ const SHOWCASE = {
   scouter: {
     art: '/images/scouter/scouter-glasses-player-view.webp',
     banner: '/images/scouter/scouter-glasses-player-view.webp',
+    cover: '/images/scouter/scouter-cover-four-games.webp',
+    coverAlt: 'Concept image: Scouter smart glasses showing the line to aim in snooker, pool, bowling and golf.',
     alt: "Concept image: the player's view through Scouter smart glasses, showing where to aim at the red.",
     concept: true,
     heading: 'What Scouter does for you',
@@ -44,6 +46,9 @@ const CSS = `
 .wl-bar a{color:#b9d3cf;text-decoration:none;font-size:14px}
 .wl-bar .wl-logo{display:flex;align-items:center;gap:8px;color:#e8f6f4;font-weight:800;font-size:17px}
 .wl-logo i{font-style:normal;width:28px;height:28px;border-radius:8px;background:#3DF5E0;color:#022A26;display:grid;place-items:center;font-size:15px}
+.wl-cover{width:100%;max-width:1040px;margin:4px 0 20px}
+.wl-cover img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+@media (max-width:860px){.wl-cover{max-width:440px;margin:0 0 14px}.wl-cover img{border-radius:14px}}
 .wl-main{flex:1;width:100%;display:flex;align-items:center;justify-content:center}
 .wl-main.wl-has{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:"art card" "feats card";gap:22px 40px;max-width:1040px;align-items:start;padding-top:12px}
 .wl-art{grid-area:art;margin:0;position:relative}
@@ -136,6 +141,9 @@ export default function WaitlistPage() {
         <a className="wl-logo" href="/"><i>W</i>Weybig</a>
         <a href="/products">All products →</a>
       </header>
+      {show?.cover && <div className="wl-cover">
+          <img src={show.cover} alt={show.coverAlt} width="1640" height="624" fetchpriority="high" />
+        </div>}
       <div className={`wl-main${show ? ' wl-has' : ''}`}>
       {show && <figure className="wl-art">
           <picture>
