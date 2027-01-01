@@ -86,7 +86,7 @@ const FAQ = [{
   a: 'You become a founding member: early access, invitations to exclusive events, founding-member rewards and a launch discount. Joining the waitlist alone is free and gets you the launch news.'
 }, {
   q: 'Is the pre-order refundable?',
-  a: 'Yes. You can get your money back any time until Scouter launches, minus the payment gateway and bank charges we cannot get back; we tell you the amount before we refund. Email contact@weybig.com from the address you joined with. Full details are in our Refund & Cancellation Policy.'
+  a: 'Yes. You can get your money back any time until Scouter launches, minus the payment gateway, bank and any other charges we cannot get back; we tell you the amount before we refund. Email contact@weybig.com from the address you joined with. Full details are in our Refund & Cancellation Policy.'
 }, {
   q: 'How do I pay?',
   a: 'Securely through Razorpay: scan the UPI QR code with GPay, PhonePe or Paytm, use your UPI app on your phone, or pay by card or netbanking. Pre-orders are in Indian rupees for now.'
@@ -400,7 +400,7 @@ function JoinForm({
       <button className="sc-cta" type="submit" disabled={busy}>
         {mode === 'preorder' ? busy ? 'Opening payment…' : `Pre-order — pay ${PREORDER_PRICE}` : busy ? 'Joining…' : 'Join the free waitlist'}
       </button>
-      {mode === 'preorder' && <small className="sc-fine">Secure payment by Razorpay: UPI QR, UPI apps or card. India (₹) only for now. Refundable until launch (payment charges deducted).</small>}
+      {mode === 'preorder' && <small className="sc-fine">Secure payment by Razorpay: UPI QR, UPI apps or card. India (₹) only for now. Refundable until launch (payment, bank and other charges deducted).</small>}
       <p className="sc-fine">
         By joining you agree that Weybig may contact you about Scouter by email, and by phone or
         WhatsApp if you add a number. Your first name and place in line may appear under
@@ -440,7 +440,7 @@ function Joined({
           waitlist.
         </p>}
       <p>
-        {result.paid ? 'Your ₹200 pre-order is confirmed: early access, exclusive events, rewards and discounts are yours. Refundable until launch (payment charges deducted).' : 'We will email you the launch news.'}
+        {result.paid ? 'Your ₹200 pre-order is confirmed: early access, exclusive events, rewards and discounts are yours. Refundable until launch (payment, bank and other charges deducted).' : 'We will email you the launch news.'}
       </p>
       {result.googleCredential && !result.phoneGiven && !result.paid && <AddPhone result={result} />}
       <button type="button" className="sc-ghost" onClick={share}>
@@ -684,7 +684,7 @@ export default function ScouterPage() {
                       </button>
                     </div>
                     {mode === 'preorder' && <p className="sc-mode-note">
-                        Early access, exclusive events, rewards &amp; discounts. Refundable until launch (payment charges deducted).
+                        Early access, exclusive events, rewards &amp; discounts. Refundable until launch (payment, bank and other charges deducted).
                       </p>}
                     <JoinForm key={mode} mode={mode} onJoined={onJoined} />
                   </>}
@@ -758,7 +758,7 @@ export default function ScouterPage() {
                     <p>{p.text}</p>
                   </li>)}
               </ul>
-              <p className="sc-fine">The ₹200 pre-order is refundable until launch (payment charges deducted).</p>
+              <p className="sc-fine">The ₹200 pre-order is refundable until launch (payment, bank and other charges deducted).</p>
             </div>
           </div>
           <div className="sc-choose">
