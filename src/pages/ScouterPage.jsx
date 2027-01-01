@@ -86,7 +86,7 @@ const FAQ = [{
   a: 'You become a founding member: early access, invitations to exclusive events, founding-member rewards and a launch discount. Joining the waitlist alone is free and gets you the launch news.'
 }, {
   q: 'Is the pre-order refundable?',
-  a: 'Yes. You can get your money back any time until Scouter launches, minus the payment gateway and bank charges we cannot get back; we tell you the amount before we refund. Pre-orders made before 1 January 2027 are refunded in full. Email contact@weybig.com from the address you joined with. Full details are in our Refund & Cancellation Policy.'
+  a: 'Yes. You can get your money back any time until Scouter launches, minus the payment gateway and bank charges we cannot get back; we tell you the amount before we refund. Email contact@weybig.com from the address you joined with. Full details are in our Refund & Cancellation Policy.'
 }, {
   q: 'How do I pay?',
   a: 'Securely through Razorpay: scan the UPI QR code with GPay, PhonePe or Paytm, use your UPI app on your phone, or pay by card or netbanking. Pre-orders are in Indian rupees for now.'
