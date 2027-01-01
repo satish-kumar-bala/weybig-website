@@ -757,7 +757,7 @@ function WeeklyChallenge() {
             </div>
             <div className="sg-card sg-lens">
               <h2>Gadget: Scouter Lens</h2>
-              <p>Switch it on and see the full line for one shot: where the white meets the ball and where that ball goes. This is what Scouter does on a real table.</p>
+              <p>Switch it on and see the full line for one shot: where the white meets the ball and where that ball goes. Scouter helps you aim on a real table too.</p>
               <p className="sg-fine">You start with 1. Earn 1 more for every 3 pots in a row. Lenses are earned only by playing; they are never sold.</p>
             </div>
             <div className="sg-card">

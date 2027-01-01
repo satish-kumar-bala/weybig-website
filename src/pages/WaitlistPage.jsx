@@ -25,10 +25,10 @@ const SHOWCASE = {
   scouter: {
     art: '/images/scouter/scouter-glasses-player-view.webp',
     banner: '/images/scouter/scouter-glasses-player-view.webp',
-    alt: "Concept image: the player's view through Scouter smart glasses, with a glowing line from the cue ball to the red and on to the pocket.",
+    alt: "Concept image: the player's view through Scouter smart glasses, showing where to aim at the red.",
     concept: true,
     heading: 'What Scouter does for you',
-    points: [['🎯', 'The line, in your view', 'See the aiming line from the cue ball to the pocket, right in your glasses.'], ['🎱', 'The easiest pot first', 'Scouter picks the easiest ball to pot and shows it.'], ['🙌', 'Both hands on the cue', 'Made for smart glasses: nothing to hold while you play.'], ['🛠️', 'In development', 'The phone version is only our prototype. Join to hear first when it launches.']]
+    points: [['🎯', 'Aim help, in your view', 'See where to aim, right in your glasses.'], ['🎱', 'The easiest pot first', 'Scouter picks the easiest ball to pot and shows it.'], ['🙌', 'Both hands on the cue', 'Made for smart glasses: nothing to hold while you play.'], ['🛠️', 'In development', 'The phone version is only our prototype. Join to hear first when it launches.']]
   },
   handy: {
     art: '/images/handy/handy-card.webp',
