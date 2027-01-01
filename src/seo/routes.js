@@ -156,6 +156,13 @@ export const ROUTES = [{
   blurb: 'How refunds, cancellations and payment issues are handled for Weybig products and services.',
   priority: '0.3'
 }, {
+  path: '/shipping-delivery',
+  title: 'Shipping & Delivery Policy — Weybig',
+  description: 'How Weybig digital products and services are delivered. Nothing is shipped physically.',
+  h1: 'Shipping & Delivery Policy',
+  blurb: 'Weybig sells digital products and services. Access is delivered online by download, sign-in or email, usually within minutes of payment.',
+  priority: '0.3'
+}, {
   path: '/join/handy',
   title: 'Handy — your phone, your command | Join the waitlist',
   description: 'Handy is a phone assistant from Weybig: AI bots that do the tapping for you. Join the free waitlist for early access.',
