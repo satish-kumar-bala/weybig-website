@@ -641,6 +641,9 @@ export default function ScouterPage() {
             {verifyMsg.ok ? '✓ ' : ''}
             {verifyMsg.text}
           </div>}
+        <div className="sc-cover">
+          <img src="/images/scouter/scouter-cover-four-games.webp" alt="Concept image: Scouter smart glasses showing the line to aim in snooker, pool, bowling and golf." width="1640" height="624" fetchpriority="high" />
+        </div>
         <section className="sc-hero">
           <AimLine />
           <div className="sc-hero-inner">
@@ -811,6 +814,8 @@ const CSS = `
 .sc-brand{font-weight:800;font-size:22px;letter-spacing:.08em;color:var(--text);text-decoration:none}
 .sc-top-cta{background:transparent;color:var(--neon);border:1px solid rgba(61,245,224,.5);border-radius:999px;padding:8px 18px;font-weight:700;font-size:16px;cursor:pointer}
 .sc-top-cta:hover{background:rgba(61,245,224,.1)}
+.sc-cover{padding:clamp(12px,2vw,20px) clamp(16px,4vw,48px) 0;max-width:1400px;margin:0 auto}
+.sc-cover img{display:block;width:100%;height:auto;border-radius:clamp(12px,1.6vw,20px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .sc-hero{position:relative;padding:clamp(28px,6vw,72px) clamp(16px,4vw,48px) clamp(40px,7vw,96px)}
 .sc-aim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
 .sc-aim-path{fill:none;stroke:url(#scAim);stroke-width:3;stroke-dasharray:1000;stroke-dashoffset:1000;animation:scDraw 1.6s .2s ease-out forwards;filter:drop-shadow(0 0 8px #3DF5E0)}
