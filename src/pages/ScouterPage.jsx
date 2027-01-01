@@ -24,8 +24,8 @@ const STEPS = [{
   text: 'Its AI finds the cue ball, every ball and every pocket, and works out which pots are really on — including a ball that is in the way.'
 }, {
   n: '3',
-  title: 'See the shot, and the line',
-  text: 'The easiest pot first, with the exact aim line in your view. Ask for the next shot if you want another. You choose; Scouter shows you how.'
+  title: 'See the shot, and how to aim it',
+  text: 'The easiest pot first, with a clear aiming guide in your view. Ask for the next shot if you want another. You choose; Scouter shows you how.'
 }];
 const LEVELS = [{
   name: 'Easy',
@@ -613,7 +613,7 @@ export default function ScouterPage() {
   return <>
       <Helmet>
         <title>Scouter for smart glasses — AI shot coach for snooker, pool & cue sports | Join the waitlist</title>
-        <meta name="description" content="Scouter for smart glasses: wear them, play, and see the easiest shot and the exact line to aim in your view. Join the waitlist free, or pre-order for ₹200 for early access, exclusive events, rewards and a launch discount." />
+        <meta name="description" content="Scouter for smart glasses: wear them, play, and see the easiest shot and how to aim it, in your view. Join the waitlist free, or pre-order for ₹200 for early access, exclusive events, rewards and a launch discount." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
         <meta property="og:title" content="Scouter — Aim smarter. Pot more." />
@@ -647,13 +647,13 @@ export default function ScouterPage() {
             <div className="sc-hero-copy">
               <p className="sc-eyebrow">Scouter · for smart glasses · snooker, pool &amp; cue sports</p>
               <h1>
-                The line,
+                Know where to aim,
                 <br />
                 <span>right in your glasses.</span>
               </h1>
               <p className="sc-lede">
-                Wear the smart glasses and play. Scouter shows you the easiest pot first, with the
-                exact line to aim, right in your view.
+                Wear the smart glasses and play. Scouter shows you the easiest pot first, and shows
+                you how to aim it, right in your view.
               </p>
               <p className="sc-glasses">
                 <strong>Made for smart glasses.</strong> You aim through the glasses, with both hands
@@ -691,7 +691,7 @@ export default function ScouterPage() {
               </div>
             </div>
             <figure className="sc-poster">
-              <img src="/images/scouter/scouter-hero.webp" alt="A player wearing Scouter smart glasses lines up a snooker shot; a glowing aim line runs from the cue ball to the red." width="635" height="649" />
+              <img src="/images/scouter/scouter-hero.webp" alt="A player wearing Scouter smart glasses lines up a snooker shot; Scouter shows where to aim at the red." width="635" height="649" />
             </figure>
           </div>
         </section>
@@ -700,9 +700,9 @@ export default function ScouterPage() {
 
         <section className="sc-section">
           <p className="sc-eyebrow">The product</p>
-          <h2>Smart glasses that show you the line.</h2>
+          <h2>Smart glasses that show you where to aim.</h2>
           <figure className="sc-product">
-            <img src="/images/scouter/scouter-glasses.webp" alt="Scouter smart glasses seen from the player's side: through the lenses, a glowing line runs from the cue ball to the red and on to the pocket." width="1600" height="960" loading="lazy" />
+            <img src="/images/scouter/scouter-glasses.webp" alt="Scouter smart glasses seen from the player's side: through the lenses, Scouter shows where to aim." width="1600" height="960" loading="lazy" />
             <figcaption>Concept picture of the final product. The design may change before launch.</figcaption>
           </figure>
         </section>
@@ -718,7 +718,7 @@ export default function ScouterPage() {
               </li>)}
           </ol>
           <p className="sc-next">
-            <strong>Hands-free:</strong> the aim line stays in your view while both hands stay on the
+            <strong>Hands-free:</strong> the aiming guide stays in your view while both hands stay on the
             cue. No phone to hold.
           </p>
         </section>
