@@ -130,8 +130,8 @@ function RefundCancellationPage() {
                   Some products can be pre-ordered before launch, for example the Scouter pre-order. You can
                   cancel a pre-order and ask for a refund at any time before the product launches. We refund the
                   amount paid minus the payment gateway and bank charges that we cannot recover, as set out in
-                  section 11, and we tell you the amount before we process the refund. Pre-orders placed before 1 January 2027
-                  are refunded in full. Once the product launches, the pre-order becomes the perks and discount
+                  section 11, and we tell you the amount before we process the refund.
+                  Once the product launches, the pre-order becomes the perks and discount
                   promised when you bought it and is no longer refundable. Refunds go back to the original payment
                   method.
                 </p>
