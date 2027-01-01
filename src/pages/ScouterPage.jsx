@@ -705,6 +705,10 @@ export default function ScouterPage() {
             <img src="/images/scouter/scouter-glasses.webp" alt="Scouter smart glasses seen from the player's side: through the lenses, Scouter shows where to aim." width="1600" height="960" loading="lazy" />
             <figcaption>Concept picture of the final product. The design may change before launch.</figcaption>
           </figure>
+          <figure className="sc-product">
+            <img src="/images/scouter/scouter-glasses-ghost-ball.webp" alt="Concept image: the player's view through Scouter smart glasses. A glowing ring next to a red ball shows where the white should meet it." width="1600" height="960" loading="lazy" />
+            <figcaption>Concept picture: another way Scouter may show where to aim, a ghost ball where the white should meet the red. We are still testing which view helps players most.</figcaption>
+          </figure>
         </section>
 
         <section className="sc-section">
