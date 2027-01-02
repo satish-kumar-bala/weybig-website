@@ -56,7 +56,7 @@ const PO_LEVELS = [{
   step: 10,
   name: 'Champion',
   bonus: { INR: 300, USD: 3 },
-  perks: ['Everything in Supporter', 'Your say in what Scouter builds next', 'A small custom build: tell us something small you would like us to build for you. We look at every request. If we can build it, we contact you. If we cannot, we tell you, and you can ask for a full refund, or a refund with part of the payment staying back for Scouter.']
+  perks: ['Everything in Supporter', 'A small app built just for you, separate from Scouter: tell us the small app you would like. We look at every request. If we can build it, we contact you. If we cannot, we tell you, and you can ask for a full refund, or a refund with part of the payment staying back for Scouter.']
 }];
 const poLevel = step => PO_LEVELS.slice().reverse().find(l => step >= l.step);
 const money = (cur, n) => cur === 'USD' ? '$' + (Number.isInteger(n) ? n : n.toFixed(2)) : '₹' + n.toLocaleString('en-IN');
@@ -92,7 +92,7 @@ const FAQ = [{
   a: 'Scouter is in development. Founding members (pre-order) get early access first; everyone on the waitlist gets the launch news by email.'
 }, {
   q: 'What do I get for a pre-order?',
-  a: 'Pick any amount from ₹200 to ₹1,000 (or $2 to $10). ₹200 / $2 makes you a Founding member with ₹250 / $2.50 of Scouter credit at launch. ₹500 / $5 makes you a Supporter with ₹650 / $6.50. ₹1,000 / $10 makes you a Champion with ₹1,300 / $13, your say in what Scouter builds next and a small custom build. An amount in between gets the level below. Joining the waitlist alone is free and gets you the launch news.'
+  a: 'Pick any amount from ₹200 to ₹1,000 (or $2 to $10). ₹200 / $2 makes you a Founding member with ₹250 / $2.50 of Scouter credit at launch. ₹500 / $5 makes you a Supporter with ₹650 / $6.50. ₹1,000 / $10 makes you a Champion with ₹1,300 / $13 and a small app built just for you, separate from Scouter. An amount in between gets the level below. Joining the waitlist alone is free and gets you the launch news.'
 }, {
   q: 'Is the pre-order refundable?',
   a: 'Yes, until Scouter launches. You can ask for a full refund, or a refund with part of the payment staying back for Scouter. Use "Request a refund" at the bottom of this page, or email contact@weybig.com from the address you pre-ordered with. We refund what you paid minus the payment gateway, bank and any other charges we cannot get back, and tell you the amount before we refund. Our team reviews every request, so this can take some time. Full details are in our Refund & Cancellation Policy.'

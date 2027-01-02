@@ -133,7 +133,7 @@ function RefundCancellationPage() {
                   Once the product launches, the pre-order becomes the perks and discount
                   promised when you bought it and is no longer refundable. Refunds go back to the original payment
                   method. You can ask for a full refund, or a refund with part of the payment staying back for the
-                  product. Where a pre-order includes a small custom build and we cannot build it, we tell you, and
+                  product. Where a pre-order includes a small app built for you, separate from the product, and we cannot build it, we tell you, and
                   you can ask for a full refund, or a refund with part of the payment staying back for the product.
                   Scouter credit given with a pre-order can be used only on Scouter and cannot be exchanged for cash;
                   a refund returns what you paid, not the credit.
