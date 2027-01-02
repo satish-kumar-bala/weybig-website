@@ -38,10 +38,9 @@ const LEVELS = [{
   text: 'Every option on the table, including the tough ones.'
 }];
 const PREORDER_PRICE = '₹200 / $2';
-// 2-Jan-2027 (founder): pick any amount from ₹200 to ₹1,000 (or $2 to $10). Three perk levels; an amount in
-// between gets the level below. Scouter credit at launch = what you paid + the level's bonus.
+// 2-Jan-2027 (founder): three amounts only, ₹200 / ₹500 / ₹1,000 (or $2 / $5 / $10), one per level.
+// Scouter credit at launch = what you paid + the level's bonus.
 // The server (weybig-website-backend payments.mjs) holds the real prices; these are only for showing them.
-const PO_STEPS = [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const PO_LEVELS = [{
   step: 2,
   name: 'Founding member',
@@ -92,7 +91,7 @@ const FAQ = [{
   a: 'Scouter is in development. Founding members (pre-order) get early access first; everyone on the waitlist gets the launch news by email.'
 }, {
   q: 'What do I get for a pre-order?',
-  a: 'Pick any amount from ₹200 to ₹1,000 (or $2 to $10). ₹200 / $2 makes you a Founding member with ₹250 / $2.50 of Scouter credit at launch. ₹500 / $5 makes you a Supporter with ₹650 / $6.50. ₹1,000 / $10 makes you a Champion with ₹1,300 / $13 and a small app you want built, separate from Scouter. An amount in between gets the level below. Joining the waitlist alone is free and gets you the launch news.'
+  a: 'Choose ₹200, ₹500 or ₹1,000 (or $2, $5 or $10). ₹200 / $2 makes you a Founding member with ₹250 / $2.50 of Scouter credit at launch. ₹500 / $5 makes you a Supporter with ₹650 / $6.50. ₹1,000 / $10 makes you a Champion with ₹1,300 / $13 and a small app you want built, separate from Scouter. Joining the waitlist alone is free and gets you the launch news.'
 }, {
   q: 'Is the pre-order refundable?',
   a: 'Yes, until Scouter launches. You can ask for a full refund, or a refund with part of the payment staying back for Scouter. Use "Request a refund" at the bottom of this page, or email contact@weybig.com from the address you pre-ordered with. We refund what you paid minus the payment gateway, bank and any other charges we cannot get back, and tell you the amount before we refund. Our team reviews every request, so this can take some time. Full details are in our Refund & Cancellation Policy.'
@@ -503,33 +502,23 @@ function AmountPicker({
 }) {
   const lvl = poLevel(step);
   return <div className="sc-amount">
-      <div className="sc-amount-row">
-        <label className="sc-amount-cur">
-          <span>Currency</span>
+      <div className="sc-amount-head">
+        <span>Choose your level</span>
+        <label>
+          <span className="sc-vh">Currency</span>
           <select value={currency} onChange={e => setCurrency(e.target.value)}>
-            <option value="INR">₹ Rupees</option>
-            <option value="USD">$ US dollars</option>
-          </select>
-        </label>
-        <label className="sc-amount-pick">
-          <span>Amount</span>
-          <select value={step} onChange={e => setStep(Number(e.target.value))}>
-            {PO_STEPS.map(n => {
-            const l = PO_LEVELS.find(x => x.step === n);
-            return <option key={n} value={n}>{poPrice(currency, n)}{l ? ` — ${l.name}` : ''}</option>;
-          })}
+            <option value="INR">₹ INR</option>
+            <option value="USD">$ USD</option>
           </select>
         </label>
       </div>
-      <div className="sc-levels" role="radiogroup" aria-label="Level">
+      <div className="sc-po-levels" role="radiogroup" aria-label="Level">
         {PO_LEVELS.map(l => <button key={l.step} type="button" role="radio" aria-checked={lvl.step === l.step} className={lvl.step === l.step ? 'is-on' : ''} onClick={() => setStep(l.step)}>
-            <strong>{l.name}</strong>
-            <span>{poPrice(currency, l.step)}</span>
+            <span className="sc-lv-name">{l.name}</span>
+            <strong>{poPrice(currency, l.step)}</strong>
+            <span className="sc-lv-credit">{poCredit(currency, l.step)} credit at launch</span>
           </button>)}
       </div>
-      <p className="sc-amount-note">
-        You pay <strong>{poPrice(currency, step)}</strong> · <strong>{lvl.name}</strong> · {poCredit(currency, step)} of Scouter credit at launch.
-      </p>
     </div>;
 }
 function RefundRequest() {
@@ -792,7 +781,7 @@ export default function ScouterPage() {
                       </button>
                     </div>
                     {mode === 'preorder' && <p className="sc-mode-note">
-                        Pick any amount from ₹200 to ₹1,000 (or $2 to $10) and get more in Scouter credit at launch. Refundable until launch (payment, bank and other charges deducted).
+                        Choose ₹200, ₹500 or ₹1,000 (or $2, $5 or $10) and get more in Scouter credit at launch. Refundable until launch (payment, bank and other charges deducted).
                       </p>}
                     <JoinForm key={mode} mode={mode} onJoined={onJoined} step={step} setStep={setStep} currency={currency} setCurrency={setCurrency} />
                   </>}
@@ -868,7 +857,7 @@ export default function ScouterPage() {
               </div>)}
           </div>
           <div className="sc-choose">
-            <p className="sc-fine">Any amount in between gets the level below it. {CREDIT_RULES} Refundable until launch (payment, bank and other charges deducted). Paying in US dollars opens soon.</p>
+            <p className="sc-fine">{CREDIT_RULES} Refundable until launch (payment, bank and other charges deducted). Paying in US dollars opens soon.</p>
             <button type="button" className="sc-ghost" onClick={() => choose('free')}>
               Or join the free waitlist
             </button>
@@ -1021,17 +1010,19 @@ const CSS = `
 .sc-modes button.is-on{border-color:var(--neon);box-shadow:0 0 0 1px rgba(61,245,224,.35),0 0 24px rgba(61,245,224,.12);background:rgba(61,245,224,.06)}
 .sc-modes button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .sc-amount{margin:4px 0 14px}
-.sc-amount-row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-bottom:10px}
-.sc-amount-row label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
-.sc-amount-row select{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
-.sc-amount-row select option{background:#0b1416;color:#e8f3f1}
-.sc-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.sc-levels button{display:grid;gap:2px;text-align:left;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer}
-.sc-levels button span{font-size:13px;color:var(--muted)}
-.sc-levels button.is-on{border-color:var(--neon);background:rgba(61,245,224,.10)}
-.sc-levels button:focus-visible,.sc-amount-row select:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
-.sc-amount-note{margin:2px 0 0;color:var(--muted);font-size:14.5px}
-.sc-amount-note strong{color:var(--text)}
+.sc-amount-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.sc-amount-head select{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:10px;padding:7px 10px;font:inherit;font-size:14px}
+.sc-amount-head select option{background:#0b1416;color:#e8f3f1}
+.sc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sc-po-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sc-po-levels button{display:grid;gap:4px;align-content:start;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--text);border-radius:12px;padding:12px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.sc-po-levels button strong{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sc-po-levels .sc-lv-name{font-size:13px;font-weight:600;line-height:1.25;min-height:2.5em}
+.sc-po-levels .sc-lv-credit{font-size:12.5px;color:var(--muted)}
+.sc-po-levels button.is-on{border-color:var(--neon);background:rgba(61,245,224,.10);box-shadow:0 0 0 1px var(--neon)}
+.sc-po-levels button.is-on strong{color:var(--neon)}
+.sc-po-levels button:focus-visible,.sc-amount-head select:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+@media (max-width:420px){.sc-po-levels button{padding:10px 8px}.sc-po-levels button strong{font-size:20px}}
 .sc-credit{margin:0 0 10px;color:var(--muted)}
 .sc-credit strong{color:var(--neon)}
 .sc-refund-form{display:grid;gap:12px;max-width:520px}
