@@ -16,8 +16,8 @@ async function api(body) {
 }
 const STEPS = [{
   n: '1',
-  title: 'Put on the glasses',
-  text: 'Wear the smart glasses and stand where you would normally play. Look at the table. No markers on the cloth.'
+  title: 'Open Scouter',
+  text: 'Stand where you would normally play and look at the table. No markers on the cloth.'
 }, {
   n: '2',
   title: 'Scouter reads the table',
@@ -25,7 +25,7 @@ const STEPS = [{
 }, {
   n: '3',
   title: 'See the shot, and how to aim it',
-  text: 'The easiest pot first, with a clear aiming guide in your view. Ask for the next shot if you want another. You choose; Scouter shows you how.'
+  text: 'The easiest pot first, with a clear aiming guide. Ask for the next shot if you want another. You choose; Scouter shows you how.'
 }];
 const LEVELS = [{
   name: 'Easy',
@@ -50,8 +50,8 @@ const FOUNDING_PERKS = [{
   title: 'Rewards & discounts',
   text: 'Founding-member rewards and a launch discount on Scouter.'
 }, {
-  title: 'First to wear it',
-  text: 'First to try Scouter on smart glasses when it is ready.'
+  title: 'First to try it',
+  text: 'First to try Scouter when it is ready.'
 }, {
   title: 'Shape what we build',
   text: 'Your say in what Scouter does next.'
@@ -93,12 +93,6 @@ const FAQ = [{
 }, {
   q: 'Snooker or pool?',
   a: 'Both. Scouter is for snooker, pool and other cue sports. It works at a club, at home or in a hall.'
-}, {
-  q: 'Do I need special equipment?',
-  a: 'Yes, smart glasses: Scouter is made to be worn while you play. We will announce which glasses it works with before launch. The glasses are not part of the ₹200 pre-order.'
-}, {
-  q: 'Is there a phone version?',
-  a: 'The phone version is our prototype. We use it to build and test Scouter. The product we are releasing is for smart glasses.'
 }, {
   q: 'Why should I add my phone number?',
   a: 'It is optional. With it, we can reach you by call or WhatsApp about launch offers, discounts, contests and special events — the things that are easy to miss in an inbox.'
@@ -612,8 +606,8 @@ export default function ScouterPage() {
   };
   return <>
       <Helmet>
-        <title>Scouter for smart glasses — AI shot coach for snooker, pool & cue sports | Join the waitlist</title>
-        <meta name="description" content="Scouter for smart glasses: wear them, play, and see the easiest shot and how to aim it, in your view. Join the waitlist free, or pre-order for ₹200 for early access, exclusive events, rewards and a launch discount." />
+        <title>Scouter — AI shot coach for snooker, pool & cue sports | Join the waitlist</title>
+        <meta name="description" content="Scouter: see the easiest shot and how to aim it. In development. Join the waitlist free, or pre-order for ₹200 for early access, exclusive events, rewards and a launch discount." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
         <meta property="og:title" content="Scouter — Aim smarter. Pot more." />
@@ -642,25 +636,23 @@ export default function ScouterPage() {
             {verifyMsg.text}
           </div>}
         <div className="sc-cover">
-          <img src="/images/scouter/scouter-cover-four-games.webp" alt="Concept image: Scouter smart glasses showing the line to aim in snooker, pool, bowling and golf." width="1640" height="624" fetchpriority="high" />
+          <img src="/images/scouter/scouter-cover-four-games.webp" alt="Concept image: Scouter showing the line to aim in snooker, pool, bowling and golf." width="1640" height="624" fetchpriority="high" />
         </div>
         <section className="sc-hero">
           <AimLine />
           <div className="sc-hero-inner">
             <div className="sc-hero-copy">
-              <p className="sc-eyebrow">Scouter · for smart glasses · snooker, pool &amp; cue sports</p>
+              <p className="sc-eyebrow">Scouter · snooker, pool &amp; cue sports</p>
               <h1>
-                Know where to aim,
+                Aim smarter.
                 <br />
-                <span>right in your glasses.</span>
+                <span>Pot more.</span>
               </h1>
               <p className="sc-lede">
-                Wear the smart glasses and play. Scouter shows you the easiest pot first, and shows
-                you how to aim it, right in your view.
+                Scouter shows you the easiest pot first, and shows you how to aim it.
               </p>
               <p className="sc-glasses">
-                <strong>Made for smart glasses.</strong> You aim through the glasses, with both hands
-                on the cue. In development now; the phone version is only our prototype.
+                <strong>Scouter: in development.</strong>
               </p>
               <CountLine count={count} />
               {}
@@ -694,7 +686,7 @@ export default function ScouterPage() {
               </div>
             </div>
             <figure className="sc-poster">
-              <img src="/images/scouter/scouter-hero.webp" alt="A player wearing Scouter smart glasses lines up a snooker shot; Scouter shows where to aim at the red." width="635" height="649" />
+              <img src="/images/scouter/scouter-hero.webp" alt="Concept image: a player lines up a snooker shot; Scouter shows where to aim at the red." width="635" height="649" />
             </figure>
           </div>
         </section>
@@ -702,14 +694,14 @@ export default function ScouterPage() {
         <RecentlyJoined count={count} recent={recent} mine={result?.position || 0} />
 
         <section className="sc-section">
-          <p className="sc-eyebrow">The product</p>
-          <h2>Smart glasses that show you where to aim.</h2>
+          <p className="sc-eyebrow">Concept</p>
+          <h2>Scouter, in development.</h2>
           <figure className="sc-product">
-            <img src="/images/scouter/scouter-glasses.webp" alt="Scouter smart glasses seen from the player's side: through the lenses, Scouter shows where to aim." width="1600" height="960" loading="lazy" />
+            <img src="/images/scouter/scouter-glasses.webp" alt="Concept image: Scouter glasses seen from the player's side: through the lenses, Scouter shows where to aim." width="1600" height="960" loading="lazy" />
             <figcaption>Concept picture of the final product. The design may change before launch.</figcaption>
           </figure>
           <figure className="sc-product">
-            <img src="/images/scouter/scouter-glasses-ghost-ball.webp" alt="Concept image: the player's view through Scouter smart glasses. A glowing ring next to a red ball shows where the white should meet it." width="1600" height="960" loading="lazy" />
+            <img src="/images/scouter/scouter-glasses-ghost-ball.webp" alt="Concept image: the player's view through Scouter glasses. A glowing ring next to a red ball shows where the white should meet it." width="1600" height="960" loading="lazy" />
             <figcaption>Concept picture: another way Scouter may show where to aim, a ghost ball where the white should meet the red. We are still testing which view helps players most.</figcaption>
           </figure>
         </section>
@@ -724,10 +716,6 @@ export default function ScouterPage() {
                 <p>{s.text}</p>
               </li>)}
           </ol>
-          <p className="sc-next">
-            <strong>Hands-free:</strong> the aiming guide stays in your view while both hands stay on the
-            cue. No phone to hold.
-          </p>
         </section>
 
         <section className="sc-section sc-felt">
@@ -800,6 +788,7 @@ export default function ScouterPage() {
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="mailto:contact@weybig.com">contact@weybig.com</a>
+          <span className="sc-foot-note">Scouter app and Scouter glasses are in development.</span>
         </footer>
       </div>
     </>;
@@ -963,6 +952,7 @@ const CSS = `
 .sc-foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:26px 16px;color:#5E7A76;font-size:14px;border-top:1px solid var(--line)}
 .sc-foot a{color:var(--muted);text-decoration:none}
 .sc-foot a:hover{color:var(--neon)}
+.sc-foot-note{flex-basis:100%;text-align:center;font-size:12px;opacity:.8}
 @media (max-width:900px){
   .sc-hero-inner{grid-template-columns:1fr}
   .sc-poster{max-width:420px;margin:0 auto;transform:none}
