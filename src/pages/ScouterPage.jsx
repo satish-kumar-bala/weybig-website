@@ -37,25 +37,34 @@ const LEVELS = [{
   name: 'Hard',
   text: 'Every option on the table, including the tough ones.'
 }];
-const PREORDER_PRICE = '₹200';
+const PREORDER_PRICE = '₹200 / $2';
+// 2-Jan-2027 (founder): pick any amount from ₹200 to ₹1,000 (or $2 to $10). Three perk levels; an amount in
+// between gets the level below. Scouter credit at launch = what you paid + the level's bonus.
+// The server (weybig-website-backend payments.mjs) holds the real prices; these are only for showing them.
+const PO_STEPS = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+const PO_LEVELS = [{
+  step: 2,
+  name: 'Founding member',
+  bonus: { INR: 50, USD: 0.5 },
+  perks: ['Founding member badge in the Scouter games', 'Early access to Scouter', 'Invitations to exclusive events', 'Launch news first']
+}, {
+  step: 5,
+  name: 'Supporter',
+  bonus: { INR: 150, USD: 1.5 },
+  perks: ['Everything in Founding member', 'More exclusive events', 'Scouter goodies', 'Early access to new Scouter games before everyone else']
+}, {
+  step: 10,
+  name: 'Champion',
+  bonus: { INR: 300, USD: 3 },
+  perks: ['Everything in Supporter', 'A small app you want built, separate from Scouter: tell us the small app you would like. We look at every request. If we can build it, we contact you. If we cannot, we tell you, and you can ask for a full refund, or a refund with part of the payment staying back for Scouter.']
+}];
+const poLevel = step => PO_LEVELS.slice().reverse().find(l => step >= l.step);
+const money = (cur, n) => cur === 'USD' ? '$' + (Number.isInteger(n) ? n : n.toFixed(2)) : '₹' + n.toLocaleString('en-IN');
+const poPrice = (cur, step) => money(cur, cur === 'USD' ? step : step * 100);
+const poCredit = (cur, step) => money(cur, (cur === 'USD' ? step : step * 100) + poLevel(step).bonus[cur]);
+const CREDIT_RULES = 'All pre-orders are for Scouter. Scouter credit can be used only on Scouter and cannot be exchanged for cash. A refund returns what you paid, as set out in our Refund & Cancellation Policy.';
 const CHECKOUT_SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js';
 const FREE_PERKS = ['Launch news by email', 'Your place on the waitlist', 'The free plan when Scouter launches'];
-const FOUNDING_PERKS = [{
-  title: 'Early access',
-  text: 'Play with Scouter before anyone else — founding members only.'
-}, {
-  title: 'Exclusive events',
-  text: 'Invitations to demo nights, club events and meet-ups near you.'
-}, {
-  title: 'Rewards & discounts',
-  text: 'Founding-member rewards and a launch discount on Scouter.'
-}, {
-  title: 'First to try it',
-  text: 'First to try Scouter when it is ready.'
-}, {
-  title: 'Shape what we build',
-  text: 'Your say in what Scouter does next.'
-}];
 function loadCheckout() {
   return new Promise((resolve, reject) => {
     if (window.Razorpay) return resolve();
@@ -82,14 +91,14 @@ const FAQ = [{
   q: 'When does Scouter launch?',
   a: 'Scouter is in development. Founding members (pre-order) get early access first; everyone on the waitlist gets the launch news by email.'
 }, {
-  q: `What do I get for the ${PREORDER_PRICE} pre-order?`,
-  a: 'You become a founding member: early access, invitations to exclusive events, founding-member rewards and a launch discount. Joining the waitlist alone is free and gets you the launch news.'
+  q: 'What do I get for a pre-order?',
+  a: 'Pick any amount from ₹200 to ₹1,000 (or $2 to $10). ₹200 / $2 makes you a Founding member with ₹250 / $2.50 of Scouter credit at launch. ₹500 / $5 makes you a Supporter with ₹650 / $6.50. ₹1,000 / $10 makes you a Champion with ₹1,300 / $13 and a small app you want built, separate from Scouter. An amount in between gets the level below. Joining the waitlist alone is free and gets you the launch news.'
 }, {
   q: 'Is the pre-order refundable?',
-  a: 'Yes. You can get your money back any time until Scouter launches, minus the payment gateway, bank and any other charges we cannot get back; we tell you the amount before we refund. Email contact@weybig.com from the address you joined with. Full details are in our Refund & Cancellation Policy.'
+  a: 'Yes, until Scouter launches. You can ask for a full refund, or a refund with part of the payment staying back for Scouter. Use "Request a refund" at the bottom of this page, or email contact@weybig.com from the address you pre-ordered with. We refund what you paid minus the payment gateway, bank and any other charges we cannot get back, and tell you the amount before we refund. Our team reviews every request, so this can take some time. Full details are in our Refund & Cancellation Policy.'
 }, {
   q: 'How do I pay?',
-  a: 'Securely through Razorpay: scan the UPI QR code with GPay, PhonePe or Paytm, use your UPI app on your phone, or pay by card or netbanking. Pre-orders are in Indian rupees for now.'
+  a: 'Securely through Razorpay: scan the UPI QR code with GPay, PhonePe or Paytm, use your UPI app on your phone, or pay by card or netbanking. Paying in US dollars opens soon; for now pre-orders are paid in Indian rupees.'
 }, {
   q: 'Snooker or pool?',
   a: 'Both. Scouter is for snooker, pool and other cue sports. It works at a club, at home or in a hall.'
@@ -175,7 +184,11 @@ function RecentlyJoined({
 function JoinForm({
   onJoined,
   compact = false,
-  mode = 'free'
+  mode = 'free',
+  step = 2,
+  setStep = () => {},
+  currency = 'INR',
+  setCurrency = () => {}
 }) {
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
@@ -294,7 +307,9 @@ function JoinForm({
       if (mode === 'preorder') {
         const [order] = await Promise.all([api({
           action: 'preorder_order',
-          ...fields
+          ...fields,
+          step,
+          currency
         }), loadCheckout()]);
         if (order.status === 'paid') {
           onJoined({
@@ -391,10 +406,11 @@ function JoinForm({
       {error && <p className="sc-error" role="alert">
           {error}
         </p>}
-      <button className="sc-cta" type="submit" disabled={busy}>
-        {mode === 'preorder' ? busy ? 'Opening payment…' : `Pre-order — pay ${PREORDER_PRICE}` : busy ? 'Joining…' : 'Join the free waitlist'}
+      {mode === 'preorder' && <AmountPicker step={step} setStep={setStep} currency={currency} setCurrency={setCurrency} />}
+      <button className="sc-cta" type="submit" disabled={busy || mode === 'preorder' && currency === 'USD'}>
+        {mode === 'preorder' ? currency === 'USD' ? 'Paying in US dollars opens soon' : busy ? 'Opening payment…' : `Pre-order — pay ${poPrice(currency, step)}` : busy ? 'Joining…' : 'Join the free waitlist'}
       </button>
-      {mode === 'preorder' && <small className="sc-fine">Secure payment by Razorpay: UPI QR, UPI apps or card. India (₹) only for now. Refundable until launch (payment, bank and other charges deducted).</small>}
+      {mode === 'preorder' && <small className="sc-fine">{currency === 'USD' ? 'US dollar payments open soon. Pay in rupees (₹) now, or join the free waitlist.' : 'Secure payment by Razorpay: UPI QR, UPI apps or card.'} Refundable until launch (payment, bank and other charges deducted). {CREDIT_RULES}</small>}
       <p className="sc-fine">
         By joining you agree that Weybig may contact you about Scouter by email, and by phone or
         WhatsApp if you add a number. Your first name and place in line may appear under
@@ -434,7 +450,7 @@ function Joined({
           waitlist.
         </p>}
       <p>
-        {result.paid ? 'Your ₹200 pre-order is confirmed: early access, exclusive events, rewards and discounts are yours. Refundable until launch (payment, bank and other charges deducted).' : 'We will email you the launch news.'}
+        {result.paid ? 'Your Scouter pre-order is confirmed. Your perks and Scouter credit are yours at launch. Refundable until launch (payment, bank and other charges deducted).' : 'We will email you the launch news.'}
       </p>
       {result.googleCredential && !result.phoneGiven && !result.paid && <AddPhone result={result} />}
       <button type="button" className="sc-ghost" onClick={share}>
@@ -479,6 +495,86 @@ function AddPhone({
       </button>
     </form>;
 }
+function AmountPicker({
+  step,
+  setStep,
+  currency,
+  setCurrency
+}) {
+  const lvl = poLevel(step);
+  return <div className="sc-amount">
+      <div className="sc-cur" role="radiogroup" aria-label="Currency">
+        {[['INR', '₹ Rupees'], ['USD', '$ US dollars']].map(([c, label]) => <button key={c} type="button" role="radio" aria-checked={currency === c} className={currency === c ? 'is-on' : ''} onClick={() => setCurrency(c)}>
+            {label}
+          </button>)}
+      </div>
+      <div className="sc-steps-pick" role="radiogroup" aria-label="Pick an amount">
+        {PO_STEPS.map(n => <button key={n} type="button" role="radio" aria-checked={step === n} className={(step === n ? 'is-on ' : '') + (PO_LEVELS.some(l => l.step === n) ? 'is-level' : '')} onClick={() => setStep(n)}>
+            {poPrice(currency, n)}
+          </button>)}
+      </div>
+      <p className="sc-amount-note">
+        <strong>{lvl.name}</strong>: {poCredit(currency, step)} of Scouter credit at launch.
+      </p>
+    </div>;
+}
+function RefundRequest() {
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [kind, setKind] = useState('full');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [done, setDone] = useState(null);
+  const send = async e => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      const d = await api({
+        action: 'refund_request',
+        email: email.trim(),
+        kind,
+        note
+      });
+      setDone(d);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return <section className="sc-section sc-refund" id="refund">
+      <p className="sc-eyebrow">Refunds</p>
+      <h2>Need a refund?</h2>
+      <p className="sc-fine">
+        Ask for a full refund, or a refund with part of the payment staying back for Scouter. You get a case
+        number by email. Our team reviews every request, so this can take some time. Questions:{' '}
+        <a href="mailto:contact@weybig.com">contact@weybig.com</a>.
+      </p>
+      {done ? <p className="sc-banner" role="status">
+          {done.already ? 'You already have a refund request open.' : 'We got your refund request.'} Your case number is <strong>{done.case}</strong>. We have emailed it to you.
+        </p> : !open ? <button type="button" className="sc-ghost" onClick={() => setOpen(true)}>
+          Request a refund
+        </button> : <form className="sc-refund-form" onSubmit={send}>
+          <label>
+            <span>The email you pre-ordered with</span>
+            <input type="email" required value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" />
+          </label>
+          <fieldset>
+            <label><input type="radio" name="rk" checked={kind === 'full'} onChange={() => setKind('full')} /> Full refund</label>
+            <label><input type="radio" name="rk" checked={kind === 'part'} onChange={() => setKind('part')} /> Refund with part of the payment staying back for Scouter</label>
+          </fieldset>
+          <label>
+            <span>Anything we should know? (optional)</span>
+            <textarea rows={3} maxLength={500} value={note} onChange={e => setNote(e.target.value)} />
+          </label>
+          {error && <p className="sc-error" role="alert">{error}</p>}
+          <button className="sc-cta" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send refund request'}</button>
+          <p className="sc-fine">Refunds follow our <a href="/refund-cancellation">Refund &amp; Cancellation Policy</a>.</p>
+        </form>}
+    </section>;
+}
 function openCheckout(order, email) {
   return new Promise((resolve, reject) => {
     let settled = false;
@@ -493,7 +589,7 @@ function openCheckout(order, email) {
       amount: order.amount,
       currency: order.currency,
       name: 'Weybig',
-      description: 'Scouter pre-order (founding member)',
+      description: 'Scouter pre-order (' + (poLevel(order.step || 2)?.name || 'Founding member') + ')',
       order_id: order.orderId,
       prefill: {
         name: order.firstName,
@@ -563,6 +659,8 @@ export default function ScouterPage() {
   }, setWaitlist] = useWaitlist();
   const [result, setResult] = useState(null);
   const [mode, setMode] = useState('free');
+  const [step, setStep] = useState(2);
+  const [currency, setCurrency] = useState('INR');
   const [verifyMsg, setVerifyMsg] = useState(null);
   const formRef = useRef(null);
   useTrackForm(formRef);
@@ -600,14 +698,15 @@ export default function ScouterPage() {
     behavior: 'smooth',
     block: 'center'
   });
-  const choose = m => {
+  const choose = (m, st) => {
     setMode(m);
+    if (st) setStep(st);
     toForm();
   };
   return <>
       <Helmet>
         <title>Scouter — AI shot coach for snooker, pool & cue sports | Join the waitlist</title>
-        <meta name="description" content="Scouter: see the easiest shot and how to aim it. In development. Join the waitlist free, or pre-order for ₹200 for early access, exclusive events, rewards and a launch discount." />
+        <meta name="description" content="Scouter: see the easiest shot and how to aim it. In development. Join the waitlist free, or pre-order from ₹200 / $2 and get more in Scouter credit at launch." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
         <meta property="og:title" content="Scouter — Aim smarter. Pot more." />
@@ -674,14 +773,14 @@ export default function ScouterPage() {
                         <span>Launch news</span>
                       </button>
                       <button type="button" role="tab" aria-selected={mode === 'preorder'} className={mode === 'preorder' ? 'is-on is-hot' : 'is-hot'} onClick={() => setMode('preorder')}>
-                        <strong>Pre-order {PREORDER_PRICE}</strong>
+                        <strong>Pre-order from {PREORDER_PRICE}</strong>
                         <span>Founding member perks</span>
                       </button>
                     </div>
                     {mode === 'preorder' && <p className="sc-mode-note">
-                        Early access, exclusive events, rewards &amp; discounts. Refundable until launch (payment, bank and other charges deducted).
+                        Pick any amount from ₹200 to ₹1,000 (or $2 to $10) and get more in Scouter credit at launch. Refundable until launch (payment, bank and other charges deducted).
                       </p>}
-                    <JoinForm key={mode} mode={mode} onJoined={onJoined} />
+                    <JoinForm key={mode} mode={mode} onJoined={onJoined} step={step} setStep={setStep} currency={currency} setCurrency={setCurrency} />
                   </>}
               </div>
             </div>
@@ -731,7 +830,7 @@ export default function ScouterPage() {
 
         <section className="sc-section" id="founding">
           <p className="sc-eyebrow">Founding members</p>
-          <h2>Pre-order for {PREORDER_PRICE}. Get everything first.</h2>
+          <h2>Pre-order from {PREORDER_PRICE}. Get more at launch.</h2>
           <div className="sc-tiers">
             <div className="sc-tier">
               <h3>Free waitlist</h3>
@@ -739,23 +838,23 @@ export default function ScouterPage() {
                 {FREE_PERKS.map(t => <li key={t}>{t}</li>)}
               </ul>
             </div>
-            <div className="sc-tier sc-tier-hot">
-              <h3>
-                Founding member <span>{PREORDER_PRICE}</span>
-              </h3>
-              <ul className="sc-perks">
-                {FOUNDING_PERKS.map(p => <li key={p.title}>
-                    <h4>{p.title}</h4>
-                    <p>{p.text}</p>
-                  </li>)}
-              </ul>
-              <p className="sc-fine">The ₹200 pre-order is refundable until launch (payment, bank and other charges deducted).</p>
-            </div>
+            {PO_LEVELS.map(l => <div key={l.step} className={'sc-tier' + (l.step === 10 ? ' sc-tier-hot' : '')}>
+                <h3>
+                  {l.name} <span>{poPrice('INR', l.step)} / {poPrice('USD', l.step)}</span>
+                </h3>
+                <p className="sc-credit">
+                  <strong>{poCredit('INR', l.step)} / {poCredit('USD', l.step)}</strong> of Scouter credit at launch
+                </p>
+                <ul>
+                  {l.perks.map(t => <li key={t}>{t}</li>)}
+                </ul>
+                <button type="button" className={l.step === 10 ? 'sc-cta' : 'sc-ghost'} onClick={() => choose('preorder', l.step)}>
+                  Pre-order {poPrice('INR', l.step)} / {poPrice('USD', l.step)}
+                </button>
+              </div>)}
           </div>
           <div className="sc-choose">
-            <button type="button" className="sc-cta" onClick={() => choose('preorder')}>
-              Pre-order for {PREORDER_PRICE}
-            </button>
+            <p className="sc-fine">Any amount in between gets the level below it. {CREDIT_RULES} Refundable until launch (payment, bank and other charges deducted). Paying in US dollars opens soon.</p>
             <button type="button" className="sc-ghost" onClick={() => choose('free')}>
               Or join the free waitlist
             </button>
@@ -782,6 +881,8 @@ export default function ScouterPage() {
             </button>}
           <p className="sc-fine">Images show the planned experience; features may change before launch.</p>
         </section>
+
+        <RefundRequest />
 
         <footer className="sc-foot">
           <span>© {new Date().getFullYear()} Weybig</span>
@@ -905,6 +1006,21 @@ const CSS = `
 .sc-modes button.is-hot strong{color:var(--neon)}
 .sc-modes button.is-on{border-color:var(--neon);box-shadow:0 0 0 1px rgba(61,245,224,.35),0 0 24px rgba(61,245,224,.12);background:rgba(61,245,224,.06)}
 .sc-modes button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sc-amount{margin:4px 0 14px}
+.sc-cur,.sc-steps-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.sc-cur button,.sc-steps-pick button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:14.5px;cursor:pointer}
+.sc-steps-pick button.is-level{border-color:rgba(61,245,224,.45)}
+.sc-cur button.is-on,.sc-steps-pick button.is-on{background:var(--neon);color:#04211d;border-color:var(--neon);font-weight:700}
+.sc-cur button:focus-visible,.sc-steps-pick button:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.sc-amount-note{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.sc-amount-note strong{color:var(--text)}
+.sc-credit{margin:0 0 10px;color:var(--muted)}
+.sc-credit strong{color:var(--neon)}
+.sc-refund-form{display:grid;gap:12px;max-width:520px}
+.sc-refund-form label{display:grid;gap:6px;font-size:14.5px}
+.sc-refund-form fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.sc-refund-form fieldset label{display:flex;gap:8px;align-items:flex-start}
+.sc-refund-form input[type=email],.sc-refund-form textarea{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit}
 .sc-mode-note{margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.5}
 .sc-games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px;max-width:560px}
 .sc-game{display:grid;gap:3px;padding:12px 14px;border-radius:14px;border:1px solid rgba(61,245,224,.35);background:rgba(61,245,224,.06);color:var(--text);text-decoration:none;font-size:13px;line-height:1.35}
