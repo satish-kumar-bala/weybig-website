@@ -81,13 +81,13 @@ function ScouterWaitlistStrip() {
       <div className="wrap">
         <Link className="sc-strip rv" to="/scouter?from=home">
           <div className="sc-strip-img">
-            <img src="/images/scouter/scouter-glasses-player-view.webp" alt="The player's view through Scouter smart glasses: the cue lines up behind the white ball, and Scouter shows where to aim at the red." width="1600" height="960" loading="lazy" />
+            <img src="/images/scouter/scouter-glasses-player-view.webp" alt="Concept image: the player's view through Scouter glasses: the cue lines up behind the white ball, and Scouter shows where to aim at the red." width="1600" height="960" loading="lazy" />
             <span className="sc-strip-tag">Concept image</span>
           </div>
           <div className="sc-strip-body">
             <p className="eyebrow">Scouter · in development</p>
             <h2 id="sc-strip-h">Join the Scouter waitlist</h2>
-            <p>An AI shot coach for smart glasses: see how to aim for snooker and pool, right in your view. Free to join, launch news by email.</p>
+            <p>An AI shot coach: see how to aim for snooker and pool. Free to join, launch news by email.</p>
             <span className="btn btn-glow">Join the waitlist <span className="arr">→</span></span>
           </div>
         </Link>
@@ -113,7 +113,7 @@ export default function HomePage() {
             </span>
           </>} lede="Focused, affordable software for education, law, creative work and AI-run operations — each one does one real job, and does it well." chips={<>
             <span className="chip"><b>Vexel T</b> free for teachers</span>
-            <span className="chip"><b>Scouter</b> for smart glasses, waitlist open</span>
+            <span className="chip"><b>Scouter</b> waitlist open</span>
             <a className="chip" href="/scouter/game/?weekly=1" style={{
         color: 'inherit',
         textDecoration: 'none'
