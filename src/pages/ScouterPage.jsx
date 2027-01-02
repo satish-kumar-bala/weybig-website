@@ -503,18 +503,32 @@ function AmountPicker({
 }) {
   const lvl = poLevel(step);
   return <div className="sc-amount">
-      <div className="sc-cur" role="radiogroup" aria-label="Currency">
-        {[['INR', '₹ Rupees'], ['USD', '$ US dollars']].map(([c, label]) => <button key={c} type="button" role="radio" aria-checked={currency === c} className={currency === c ? 'is-on' : ''} onClick={() => setCurrency(c)}>
-            {label}
-          </button>)}
+      <div className="sc-amount-row">
+        <label className="sc-amount-cur">
+          <span>Currency</span>
+          <select value={currency} onChange={e => setCurrency(e.target.value)}>
+            <option value="INR">₹ Rupees</option>
+            <option value="USD">$ US dollars</option>
+          </select>
+        </label>
+        <label className="sc-amount-pick">
+          <span>Amount</span>
+          <select value={step} onChange={e => setStep(Number(e.target.value))}>
+            {PO_STEPS.map(n => {
+            const l = PO_LEVELS.find(x => x.step === n);
+            return <option key={n} value={n}>{poPrice(currency, n)}{l ? ` — ${l.name}` : ''}</option>;
+          })}
+          </select>
+        </label>
       </div>
-      <div className="sc-steps-pick" role="radiogroup" aria-label="Pick an amount">
-        {PO_STEPS.map(n => <button key={n} type="button" role="radio" aria-checked={step === n} className={(step === n ? 'is-on ' : '') + (PO_LEVELS.some(l => l.step === n) ? 'is-level' : '')} onClick={() => setStep(n)}>
-            {poPrice(currency, n)}
+      <div className="sc-levels" role="radiogroup" aria-label="Level">
+        {PO_LEVELS.map(l => <button key={l.step} type="button" role="radio" aria-checked={lvl.step === l.step} className={lvl.step === l.step ? 'is-on' : ''} onClick={() => setStep(l.step)}>
+            <strong>{l.name}</strong>
+            <span>{poPrice(currency, l.step)}</span>
           </button>)}
       </div>
       <p className="sc-amount-note">
-        <strong>{lvl.name}</strong>: {poCredit(currency, step)} of Scouter credit at launch.
+        You pay <strong>{poPrice(currency, step)}</strong> · <strong>{lvl.name}</strong> · {poCredit(currency, step)} of Scouter credit at launch.
       </p>
     </div>;
 }
@@ -1007,11 +1021,15 @@ const CSS = `
 .sc-modes button.is-on{border-color:var(--neon);box-shadow:0 0 0 1px rgba(61,245,224,.35),0 0 24px rgba(61,245,224,.12);background:rgba(61,245,224,.06)}
 .sc-modes button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .sc-amount{margin:4px 0 14px}
-.sc-cur,.sc-steps-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.sc-cur button,.sc-steps-pick button{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:14.5px;cursor:pointer}
-.sc-steps-pick button.is-level{border-color:rgba(61,245,224,.45)}
-.sc-cur button.is-on,.sc-steps-pick button.is-on{background:var(--neon);color:#04211d;border-color:var(--neon);font-weight:700}
-.sc-cur button:focus-visible,.sc-steps-pick button:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.sc-amount-row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-bottom:10px}
+.sc-amount-row label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.sc-amount-row select{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
+.sc-amount-row select option{background:#0b1416;color:#e8f3f1}
+.sc-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sc-levels button{display:grid;gap:2px;text-align:left;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer}
+.sc-levels button span{font-size:13px;color:var(--muted)}
+.sc-levels button.is-on{border-color:var(--neon);background:rgba(61,245,224,.10)}
+.sc-levels button:focus-visible,.sc-amount-row select:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
 .sc-amount-note{margin:2px 0 0;color:var(--muted);font-size:14.5px}
 .sc-amount-note strong{color:var(--text)}
 .sc-credit{margin:0 0 10px;color:var(--muted)}
