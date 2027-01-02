@@ -45,22 +45,23 @@ const PO_LEVELS = [{
   step: 2,
   name: 'Founding member',
   bonus: { INR: 50, USD: 0.5 },
-  perks: ['Founding member badge in the Scouter games', 'Early access to Scouter', 'Invitations to exclusive events', 'Launch news first']
+  perks: ['Founding member badge in the Scouter games', 'Early access to Scouter', 'Access to online events', 'Access to Scouter goodies', 'Launch news first']
 }, {
   step: 5,
   name: 'Supporter',
   bonus: { INR: 150, USD: 1.5 },
-  perks: ['Everything in Founding member', 'More exclusive events', 'Scouter goodies', 'Early access to new Scouter games before everyone else']
+  perks: ['Everything in Founding member', 'Access to online and offline events', 'Access to Scouter goodies', 'Access to tournament awards', 'Access to launch discounts', 'Early access to new Scouter games before everyone else']
 }, {
   step: 10,
   name: 'Champion',
   bonus: { INR: 300, USD: 3 },
-  perks: ['Everything in Supporter', 'A small app you want built, separate from Scouter: tell us the small app you would like. We look at every request. If we can build it, we contact you. If we cannot, we tell you, and you can ask for a full refund, or a refund with part of the payment staying back for Scouter.']
+  perks: ['Everything in Supporter', 'A small app which you want us to build for you, separate from Scouter. Tell us the small app you would like. We look at every request. If we can build it, we contact you. If we cannot, we tell you, and you can ask for a full refund, or a refund with part of the payment staying back for Scouter.']
 }];
 const poLevel = step => PO_LEVELS.slice().reverse().find(l => step >= l.step);
 const money = (cur, n) => cur === 'USD' ? '$' + (Number.isInteger(n) ? n : n.toFixed(2)) : '₹' + n.toLocaleString('en-IN');
 const poPrice = (cur, step) => money(cur, cur === 'USD' ? step : step * 100);
 const poCredit = (cur, step) => money(cur, (cur === 'USD' ? step : step * 100) + poLevel(step).bonus[cur]);
+const ACCESS_NOTE = 'Events, goodies, tournament awards and discounts are access to take part. Nothing is guaranteed.';
 const CREDIT_RULES = 'All pre-orders are for Scouter. Scouter credit can be used only on Scouter and cannot be exchanged for cash. A refund returns what you paid, as set out in our Refund & Cancellation Policy.';
 const CHECKOUT_SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js';
 const FREE_PERKS = ['Launch news by email', 'Your place on the waitlist', 'The free plan when Scouter launches'];
@@ -91,7 +92,7 @@ const FAQ = [{
   a: 'Scouter is in development. Founding members (pre-order) get early access first; everyone on the waitlist gets the launch news by email.'
 }, {
   q: 'What do I get for a pre-order?',
-  a: 'Choose ₹200, ₹500 or ₹1,000 (or $2, $5 or $10). ₹200 / $2 makes you a Founding member with ₹250 / $2.50 of Scouter credit at launch. ₹500 / $5 makes you a Supporter with ₹650 / $6.50. ₹1,000 / $10 makes you a Champion with ₹1,300 / $13 and a small app you want built, separate from Scouter. Joining the waitlist alone is free and gets you the launch news.'
+  a: 'Choose ₹200, ₹500 or ₹1,000 (or $2, $5 or $10). ₹200 / $2 makes you a Founding member: ₹250 / $2.50 of Scouter credit at launch, access to online events and Scouter goodies. ₹500 / $5 makes you a Supporter: ₹650 / $6.50 of credit, access to online and offline events, Scouter goodies, tournament awards and launch discounts. ₹1,000 / $10 makes you a Champion: ₹1,300 / $13 of credit, everything a Supporter gets, and a small app which you want us to build for you, separate from Scouter. Events, goodies, tournament awards and discounts are access to take part; nothing is guaranteed. Joining the waitlist alone is free and gets you the launch news.'
 }, {
   q: 'Is the pre-order refundable?',
   a: 'Yes, until Scouter launches. You can ask for a full refund, or a refund with part of the payment staying back for Scouter. Use "Request a refund" at the bottom of this page, or email contact@weybig.com from the address you pre-ordered with. We refund what you paid minus the payment gateway, bank and any other charges we cannot get back, and tell you the amount before we refund. Our team reviews every request, so this can take some time. Full details are in our Refund & Cancellation Policy.'
@@ -519,6 +520,14 @@ function AmountPicker({
             <span className="sc-lv-credit">{poCredit(currency, l.step)} credit at launch</span>
           </button>)}
       </div>
+      <div className="sc-po-perks" aria-live="polite">
+        <p><strong>{lvl.name}</strong> ({poPrice(currency, lvl.step)}) gets you:</p>
+        <ul>
+          <li>{poCredit(currency, lvl.step)} of Scouter credit at launch</li>
+          {lvl.perks.map(t => <li key={t}>{t}</li>)}
+        </ul>
+        <small>{ACCESS_NOTE}</small>
+      </div>
     </div>;
 }
 function RefundRequest() {
@@ -857,7 +866,7 @@ export default function ScouterPage() {
               </div>)}
           </div>
           <div className="sc-choose">
-            <p className="sc-fine">{CREDIT_RULES} Refundable until launch (payment, bank and other charges deducted). Paying in US dollars opens soon.</p>
+            <p className="sc-fine">{ACCESS_NOTE} {CREDIT_RULES} Refundable until launch (payment, bank and other charges deducted). Paying in US dollars opens soon.</p>
             <button type="button" className="sc-ghost" onClick={() => choose('free')}>
               Or join the free waitlist
             </button>
@@ -1030,6 +1039,11 @@ const CSS = `
 .sc-refund-form fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 .sc-refund-form fieldset label{display:flex;gap:8px;align-items:flex-start}
 .sc-refund-form input[type=email],.sc-refund-form textarea{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit}
+.sc-po-perks{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:rgba(255,255,255,.02)}
+.sc-po-perks p{margin:0 0 6px;font-size:14.5px}
+.sc-po-perks ul{list-style:disc;margin:0 0 8px;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.6}
+.sc-po-perks li::marker{color:var(--neon)}
+.sc-po-perks small{display:block;color:var(--muted);font-size:12.5px}
 .sc-mode-note{margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.5}
 .sc-games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px;max-width:560px}
 .sc-game{display:grid;gap:3px;padding:12px 14px;border-radius:14px;border:1px solid rgba(61,245,224,.35);background:rgba(61,245,224,.06);color:var(--text);text-decoration:none;font-size:13px;line-height:1.35}
