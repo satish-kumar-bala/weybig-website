@@ -117,10 +117,9 @@ function RefundCancellationPage() {
               <section>
                 <h2 className="text-xl font-semibold text-foreground mb-2">9. Processing Time</h2>
                 <p>
-                  Refund or payment review requests are usually reviewed within a reasonable time after we receive
-                  complete details from you. We may ask for additional payment proof before making a decision. Once a
-                  refund is processed, your bank or payment provider usually takes a further 7&ndash;10 working days to
-                  show it.
+                  Refund requests are reviewed by our team, and this can take some time, especially when we receive
+                  many requests. We may ask for additional payment proof before making a decision. Once a refund is
+                  processed, your bank or payment provider may take further time to show it.
                 </p>
               </section>
 
@@ -133,7 +132,11 @@ function RefundCancellationPage() {
                   section 11, and we tell you the amount before we process the refund.
                   Once the product launches, the pre-order becomes the perks and discount
                   promised when you bought it and is no longer refundable. Refunds go back to the original payment
-                  method.
+                  method. You can ask for a full refund, or a refund with part of the payment staying back for the
+                  product. Where a pre-order includes a small custom build and we cannot build it, we tell you, and
+                  you can ask for a full refund, or a refund with part of the payment staying back for the product.
+                  Scouter credit given with a pre-order can be used only on Scouter and cannot be exchanged for cash;
+                  a refund returns what you paid, not the credit.
                 </p>
               </section>
               <section>
