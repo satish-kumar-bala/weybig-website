@@ -46,12 +46,12 @@ const PO_LEVELS = [{
   step: 2,
   name: 'Founding member',
   bonus: { INR: 50, USD: 0.5 },
-  perks: ['Founding member badge in the Scouter games', 'Early access to Scouter', 'Launch news first']
+  perks: ['Founding member badge in the Scouter games', 'Early access to Scouter', 'Invitations to exclusive events', 'Launch news first']
 }, {
   step: 5,
   name: 'Supporter',
   bonus: { INR: 150, USD: 1.5 },
-  perks: ['Everything in Founding member', 'Invitations to exclusive events', 'Founding-member rewards']
+  perks: ['Everything in Founding member', 'More exclusive events', 'Scouter goodies', 'Early access to new Scouter games before everyone else']
 }, {
   step: 10,
   name: 'Champion',
